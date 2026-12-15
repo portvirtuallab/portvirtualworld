@@ -28,7 +28,18 @@
       </div>
       <p class="credit">Developed by <a href="https://pvl.one" target="_blank" rel="noopener">PVL.ONE</a>, owned by <a href="https://www.escolaeuropea.eu" target="_blank" rel="noopener">Escola Europea</a></p>
     </div>
-    <svg class="net" viewBox="0 0 460 430" role="group" aria-label="The network: five port communities">
+    <div class="globe-box">
+      <canvas id="globe" width="600" height="600" role="img" aria-label="Rotating globe made with the shapes of the Port Virtual World logo"></canvas>
+      <button class="motion-btn" id="globe-btn" type="button">Pause</button>
+    </div>
+  </div></section>
+
+  <section class="sec" id="ports"><div class="wrap">
+    <div class="sec-head"><h2>Port communities</h2><span class="count" id="ports-count"></span></div>
+    <p class="lede">Open a city to explore its operational digital twin: terminals, transport modes, services and map.</p>
+    <div class="port-grid" id="port-grid">
+      <div class="net-card"><h3>The network</h3>
+        <svg class="net" viewBox="0 0 460 430" role="group" aria-label="The network: five port communities">
       <g><line x1="165" y1="60" x2="235" y2="205"/><line x1="165" y1="60" x2="85" y2="265"/><line x1="235" y1="205" x2="85" y2="265"/><line x1="235" y1="205" x2="285" y2="275"/><line x1="285" y1="275" x2="310" y2="370"/><line x1="85" y1="265" x2="310" y2="370"/><line x1="85" y1="265" x2="285" y2="275"/></g>
       <a href="rotterdam/index.html"><circle cx="165" cy="60" r="12"/><text x="187" y="59">Rotterdam</text><text class="sub" x="187" y="78">North Sea</text></a>
       <a href="genoa/index.html" class="dev"><circle cx="235" cy="205" r="12"/><text x="257" y="200">Genoa</text><text class="sub" x="257" y="219">In development</text></a>
@@ -36,12 +47,8 @@
       <a href="civitavecchia/index.html"><circle cx="285" cy="275" r="12"/><text x="307" y="280">Civitavecchia</text><text class="sub" x="307" y="299">Tyrrhenian Sea</text></a>
       <a href="palermo/index.html"><circle cx="310" cy="370" r="12"/><text x="332" y="375">Palermo</text><text class="sub" x="332" y="394">Central Med</text></a>
     </svg>
-  </div></section>
-
-  <section class="sec" id="ports"><div class="wrap">
-    <div class="sec-head"><h2>Port communities</h2><span class="count" id="ports-count"></span></div>
-    <p class="lede">Open a city to explore its operational digital twin: terminals, transport modes, services and map.</p>
-    <div class="port-grid" id="port-grid"></div>
+      </div>
+    </div>
   </div></section>
 
   <section class="sec alt" id="compare"><div class="wrap">
@@ -54,8 +61,20 @@
   <section class="sec" id="method"><div class="wrap">
     <div class="sec-head"><h2>One method, every port</h2></div>
     <p class="lede">The heart of PVW is a metamodel: a common template that every community fills with its own evidence. If the same model describes Genoa and Civitavecchia, it can describe every port.</p>
+    <div class="cube-row">
+      <div class="cube-box">
+        <div class="cube" id="cube" role="img" aria-label="Rotating cube whose pieces are the seven families of a port community"><div class="cube-stage"></div></div>
+        <button class="motion-btn" id="cube-btn" type="button">Pause</button>
+      </div>
+      <div>
+        <h3>Turn one piece and the others move</h3>
+        <p>A port community works like this cube. Seven families of operators share it, and a change in one reaches the rest.</p>
+        <div class="fam-list" id="fam-list"></div>
+        <p class="fam-desc" id="fam-desc" aria-live="polite">Choose a family, or select a piece of the cube, to see what it does.</p>
+        <button class="btn btn-line" id="cube-mix" type="button">Mix the cube</button>
+      </div>
+    </div>
     <div class="grid g3">
-      <div class="card"><span class="big">7</span><h3>Operator archetypes</h3><p>Terminals, vessel services, transport, trade, public bodies, digital and complementary services.</p></div>
       <div class="card"><span class="big">4</span><h3>Comparable dimensions</h3><p>Identity, Equipment, Relationships and Carbon footprint: the same profile for every operator.</p></div>
       <div class="card"><span class="big">10</span><h3>Building blocks</h3><p>From identity and geography to scenarios and learning, listed below.</p></div>
     </div>
@@ -121,17 +140,19 @@
 
 <script src="assets/js/ports.js"></script>
 <script src="assets/js/pvw.js"></script>
+<script src="assets/js/globe-map.js"></script>
+<script src="assets/js/world.js"></script>
 <script>
 (function () {
   const dev = PORTS.filter(p => p.status[0] === "In development").length;
   $("ports-count").textContent = `${PORTS.length - dev} open, ${dev} in development`;
 
-  $("port-grid").innerHTML = PORTS.map((p, i) => `<a class="port-card ${i > 2 ? "wide" : ""}" href="${p.slug}/index.html">
+  $("port-grid").insertAdjacentHTML("afterbegin", PORTS.map(p => `<a class="port-card" href="${p.slug}/index.html">
     <figure><img src="${p.image}" alt="" loading="lazy" style="object-position:${p.pos}"></figure>
     <div class="pc-body"><div class="pc-top"><h3>${p.name}</h3><span class="badge ${p.status[1]}">${p.status[0]}</span></div>
       <div class="pc-region">${p.region}</div><div class="pc-tag">${p.tagline}</div>
       <div class="pc-stats">${p.stats.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
-      <span class="pc-go">Open port ${ic("i-arrow")}</span></div></a>`).join("");
+      <span class="pc-go">Open port ${ic("i-arrow")}</span></div></a>`).join(""));
 
   const val = v => !v || v === "—" ? '<span class="na">Pending</span>' : v;
   const rows = [

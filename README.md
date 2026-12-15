@@ -61,6 +61,8 @@ portvirtualworld/
 │   ├── js/ports.js             # Port registry: cards, comparison, menus
 │   ├── js/pvw.js               # Shared header, footer, icons, dark mode
 │   ├── js/port.js              # Renders a port page from its data
+│   ├── js/world.js            # Home globe and community cube
+│   ├── js/globe-map.js        # Globe surface, from the PVW logo
 │   ├── img/                    # Logo, favicon, booklet cover
 │   └── booklet/                # Downloadable booklet (PDF)
 ├── image/                      # Home page cards (card-<port>.jpg)
@@ -79,7 +81,7 @@ Design and behaviour live once, in `assets/`. Each port page holds only its own 
 1. Duplicate an existing port folder and rename it with a lowercase slug, for example `valencia/`. `genoa/` is the best template for a port still in development, because it includes sources.
 2. In its `index.html`, set the title, description, `data-port="valencia"` on `<body>`, the two colours `--accent` and `--accent-deep`, and the data blocks: `CONFIG`, `LEAD`, `ARCHETYPES`, `DIMENSIONS`, `MODES`, `NODES`, `NAUTIC_SERVICES`, `TERMINALS`, and optionally `SCENARIOS` and `SOURCES`.
 3. Add `valencia/images/banner-valencia.jpg` (about 1706 × 922) and `image/card-valencia.jpg`. Use only images owned by or licensed to Escola Europea.
-4. Add one entry to `PORTS` in `assets/js/ports.js`. The home cards, comparison table, port menu and corridor builder update from it. The network drawing in the home hero is edited by hand in `index.html`.
+4. Add one entry to `PORTS` in `assets/js/ports.js`. The home cards, comparison table, port menu and corridor builder update from it. The network drawing beside the port cards is edited by hand in `index.html`.
 5. Use "Pending" for any value without a confirmed source. Unknown is not zero.
 6. Test on desktop and mobile: card, map, profiles, links and dark mode.
 
