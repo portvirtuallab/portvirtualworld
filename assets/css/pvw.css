@@ -44,6 +44,9 @@ a{color:var(--link)}
 .ftr{background:var(--navy-deep);color:#A9B8D0;font-size:.85rem;padding:2.2rem 0;border-top:1px solid #21457B}
 .ftr .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between}
 .ftr b{color:#fff}.ftr a{color:#D6E2F3}.ftr-links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.ftr-own{display:flex;align-items:center;gap:1.6rem;flex:1 1 100%;padding-bottom:1.4rem;margin-bottom:.4rem;border-bottom:1px solid #21457B}
+.ftr-own img{display:block;width:150px;height:auto}.ftr-own p{margin:0;max-width:68ch;line-height:1.65}
+.home-hero .credit{margin:1.6rem 0 0;font-size:.95rem;color:#D6E2F3}.home-hero .credit a{color:#fff;font-weight:700}
 .ftr small{flex-basis:100%;font-size:.8rem;color:#93A4BF}
 
 /* Buttons, badges */
@@ -249,6 +252,7 @@ html[data-dark="1"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brigh
 }
 @media (max-width:620px){
   .port-grid,.booklet,.lead,.c-form{grid-template-columns:minmax(0,1fr)}
+  .ftr-own{flex-direction:column;align-items:flex-start;gap:1rem}
   .booklet-cover{max-width:230px}.actions .btn{flex:1 1 100%}
   .p-banner{aspect-ratio:1706/900}.statbar dl{grid-template-columns:1fr 1fr}
 }

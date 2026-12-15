@@ -18,7 +18,7 @@ const PORTS = [
     stats:[["—","Mapped members"],["8","Terminals"],["14.25M","TEU · 2025"]],
     compare:{ tonnes:"428.4M (2025)", pax:null, rail:"~10% of containers (2023)" } },
   { slug:"genoa", name:"Genoa", region:"Ligurian Sea · Italy", tagline:"The reference community for the metamodel",
-    image:"image/card-genoa.jpg", pos:"30% 12%", status:["In development","warn"],
+    image:"image/card-genoa.jpg", pos:"center 58%", status:["In development","warn"],
     stats:[["—","Mapped members"],["14","Terminals"],["2.4M","TEU · 2025"]],
     compare:{ tonnes:null, pax:null, rail:null } }
 ];

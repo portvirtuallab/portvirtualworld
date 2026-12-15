@@ -86,7 +86,10 @@ document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="
   const el = document.createElement("footer");
   el.className = "ftr";
   el.innerHTML = `<div class="wrap">
-    <span>© 2026 <b>Escola Europea – Intermodal Transport</b> · PVL.ONE Port Virtual World</span>
+    <div class="ftr-own">
+      <a href="https://www.escolaeuropea.eu" target="_blank" rel="noopener"><img src="${BASE}assets/img/escola-europea-logo-white.png" alt="Escola Europea – Intermodal Transport" width="150" height="125"></a>
+      <p><b>Port Virtual World is a PVL.ONE development.</b><br>The platform, its design, methodology and content belong to Escola Europea – Intermodal Transport.<br>© 2026 Escola Europea – Intermodal Transport. All rights reserved. Map data and other third-party material belong to their respective owners.</p>
+    </div>
     <span class="ftr-links"><a href="${BASE}corridor/index.html">Green corridor</a><a href="${BOOKLET}" download>Booklet (PDF)</a><a href="https://pvl.one" target="_blank" rel="noopener">pvl.one</a><a href="https://plika.org" target="_blank" rel="noopener">plika.org</a><a href="mailto:info@escolaeuropea.eu">info@escolaeuropea.eu</a></span>
     <small>For education, training and research. Not an official operational, navigational, customs or commercial source.</small></div>`;
   document.body.append(el);
