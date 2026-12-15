@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Green corridor builder | Port Virtual World</title>
+  <meta name="description" content="Choose two port communities and see whether the corridor can give the client one door-to-door CO₂e figure, or where the data chain breaks.">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <script>try{document.documentElement.dataset.dark=localStorage.getItem("pvw-dark")||"0"}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Mulish:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/pvw.css">
+</head>
+<body data-base="../" data-page="corridor">
+<main id="main">
+  <section class="c-hero"><div class="wrap">
+    <h1>Two ports go green. Can they prove a green voyage to the client?</h1>
+    <p>Choose two port communities, then set how each link in the chain transmits its data. One manual link, and the door-to-door CO₂e figure cannot be assembled.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="c-form">
+      <label>Origin port<select id="from"></select></label>
+      <button class="btn btn-line" type="button" id="swap">Swap ports</button>
+      <label>Destination port<select id="to"></select></label>
+    </div>
+    <div class="sec-head"><h2 id="title"></h2></div>
+    <p class="lede" style="margin:0">Select a link to switch it between electronic and manual data.</p>
+    <ol class="chain" id="chain"></ol>
+    <div class="result" id="result" role="status"></div>
+    <div class="actions" style="margin-top:1.2rem">
+      <button class="btn btn-line" type="button" id="reset">Reset the chain</button>
+      <button class="btn btn-line" type="button" id="copy">Copy link to this corridor</button>
+    </div>
+  </div></section>
+
+  <section class="sec alt" id="check"><div class="wrap">
+    <div class="sec-head"><h2>Compatibility checklist</h2><span class="count" id="done" aria-live="polite"></span></div>
+    <p class="lede">Go through these five points with both port teams.</p>
+    <ul class="checks card">
+      <li><label><input type="checkbox"><b>Fuel</b><span>Is the same alternative fuel available at both ends?</span></label></li>
+      <li><label><input type="checkbox"><b>Bunkering</b><span>Are supply and certification for that fuel in place?</span></label></li>
+      <li><label><input type="checkbox"><b>Data</b><span>Do you know which links transmit electronically and which are on paper?</span></label></li>
+      <li><label><input type="checkbox"><b>Standards</b><span>Do both ports use the same accounting method and formats?</span></label></li>
+      <li><label><input type="checkbox"><b>Just-in-time arrival</b><span>Are arrival slots shared port to port?</span></label></li>
+    </ul>
+    <div class="join-row"><span>Run this exercise with your teams in a 60-minute Going Digital session.</span><a class="btn btn-yellow" href="mailto:info@escolaeuropea.eu?subject=Going%20Digital%20session">Request a session</a></div>
+    <p class="note">Indicative exercise for learning and discussion; it does not calculate emissions or describe the real data state of any port. References: ISO 14083:2023, GLEC Framework, French Code des transports Art. L.1431-3.</p>
+  </div></section>
+</main>
+
+<script src="../assets/js/ports.js"></script>
+<script src="../assets/js/pvw.js"></script>
+<script>
+(function () {
+  const START = [true, false, true, true, true];
+  const q = new URLSearchParams(location.search), known = s => PORTS.some(p => p.slug === s);
+  const s = { from: known(q.get("from")) ? q.get("from") : "barcelona", to: known(q.get("to")) ? q.get("to") : "", on: [...START] };
+  if (/^[01]{5}$/.test(q.get("links") || "")) s.on = [...q.get("links")].map(c => c === "1");
+  if (!s.to || s.to === s.from) s.to = s.from === "genoa" ? "barcelona" : "genoa";
+  const name = slug => PORTS.find(p => p.slug === slug).name;
+  const opts = (sel, other) => PORTS.map(p => `<option value="${p.slug}" ${p.slug === sel ? "selected" : ""} ${p.slug === other ? "disabled" : ""}>${p.name}</option>`).join("");
+  const url = () => `${location.href.split(/[?#]/)[0]}?from=${s.from}&to=${s.to}&links=${s.on.map(Number).join("")}`;
+
+  function render(focus) {
+    $("from").innerHTML = opts(s.from, s.to);
+    $("to").innerHTML = opts(s.to, s.from);
+    $("title").textContent = `${name(s.from)} to ${name(s.to)}`;
+    const links = [`${name(s.from)}, origin port`, "Loading", "Sea voyage", "Discharge", `${name(s.to)}, destination port`];
+    $("chain").innerHTML = links.map((l, i) => `<li><button class="link" type="button" data-i="${i}" aria-pressed="${s.on[i]}" aria-label="${l}: electronic data"><b>${l}</b><span>${ic(s.on[i] ? "i-check" : "i-clipboard")} ${s.on[i] ? "Electronic" : "Manual, on paper"}</span></button></li>`).join("");
+    const broken = links.filter((_, i) => !s.on[i]);
+    $("result").className = "result" + (broken.length ? " bad" : "");
+    $("result").innerHTML = broken.length
+      ? `<b>The figure breaks at: ${broken.join("; ")}</b>However green each port is, a manual or paper link stops the client's figure from being assembled. Green needs digital.`
+      : "<b>One door-to-door CO₂e figure can be declared to the client.</b>Every segment transmits its data electronically, so emissions can be summed along the whole chain (ISO 14083).";
+    try { history.replaceState(null, "", url()); } catch (e) { /* file:// pages cannot rewrite the address */ }
+    if (focus != null) $("chain").querySelectorAll("button")[focus].focus();
+  }
+  $("from").addEventListener("change", e => { s.from = e.target.value; render(); });
+  $("to").addEventListener("change", e => { s.to = e.target.value; render(); });
+  $("swap").addEventListener("click", () => { [s.from, s.to] = [s.to, s.from]; render(); });
+  $("reset").addEventListener("click", () => { s.on = [...START]; render(); });
+  $("chain").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { s.on[b.dataset.i] = !s.on[b.dataset.i]; render(b.dataset.i); } });
+  $("copy").addEventListener("click", async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(url()); b.textContent = "Link copied"; } catch (err) { b.textContent = "Copy it from the address bar"; }
+    setTimeout(() => { b.textContent = "Copy link to this corridor"; }, 2200);
+  });
+  const boxes = [...document.querySelectorAll(".checks input")];
+  const count = () => { $("done").textContent = `${boxes.filter(b => b.checked).length} of ${boxes.length} confirmed`; };
+  boxes.forEach(b => b.addEventListener("change", count));
+  count(); render();
+})();
+</script>
+</body>
+</html>

@@ -14,7 +14,7 @@ By applying the same structure to different ports, Port Virtual World makes it p
 * Support education, professional training, research and international cooperation.
 
 🔗 **Live site:**
-https://portvirtualworld.github.io/portvirtualworld/
+https://portvirtuallab.github.io/portvirtualworld/
 
 > Update this URL if the repository name, organisation or GitHub Pages configuration changes.
 
@@ -54,188 +54,40 @@ Its main objectives are to:
 
 ```text
 portvirtualworld/
-├── index.html                  # Main landing page and port selector
-├── README.md                   # Project documentation
-├── assets/                     # Shared visual resources, if applicable
-├── barcelona/
-│   ├── index.html              # Barcelona port digital twin
-│   └── images/
-│       └── banner-barcelona.jpg
-├── civitavecchia/
-│   ├── index.html              # Civitavecchia port digital twin
-│   └── images/
-├── palermo/
-│   ├── index.html              # Palermo port digital twin
-│   └── images/
-├── rotterdam/
-│   ├── index.html              # Rotterdam port digital twin
-│   └── images/
-└── ...
+├── index.html                  # Home: ports, comparison, method, booklet
+├── corridor/index.html         # Green corridor builder
+├── assets/
+│   ├── css/pvw.css             # Shared styles for every page
+│   ├── js/ports.js             # Port registry: cards, comparison, menus
+│   ├── js/pvw.js               # Shared header, footer, icons, dark mode
+│   ├── js/port.js              # Renders a port page from its data
+│   ├── img/                    # Logo, favicon, booklet cover
+│   └── booklet/                # Downloadable booklet (PDF)
+├── image/                      # Home page cards (card-<port>.jpg)
+├── barcelona/  civitavecchia/  genoa/  palermo/  rotterdam/
+│   ├── index.html              # Data of that port only
+│   └── images/banner-<port>.jpg
+└── README.md
 ```
 
-Each port folder contains its own digital representation.
-
-A typical `<port>/index.html` may include:
-
-* Port identification and introductory information.
-* Transport modes.
-* Port terminals.
-* Logistics operators and professional archetypes.
-* Port community organisations.
-* Nautical and logistics services.
-* Infrastructure nodes.
-* Environmental and sustainability indicators.
-* Community lead or institutional contact.
-* Interactive maps.
-* Key port statistics.
-* Connections with other port communities.
-
-Each port page is designed to be largely self-contained, allowing new ports to be incorporated without modifying the complete architecture of the platform.
+Design and behaviour live once, in `assets/`. Each port page holds only its own data, so a style change reaches every port.
 
 ---
 
 ## Adding a new port
 
-To add a new port community, follow these steps.
+1. Duplicate an existing port folder and rename it with a lowercase slug, for example `valencia/`. `genoa/` is the best template for a port still in development, because it includes sources.
+2. In its `index.html`, set the title, description, `data-port="valencia"` on `<body>`, the two colours `--accent` and `--accent-deep`, and the data blocks: `CONFIG`, `LEAD`, `ARCHETYPES`, `DIMENSIONS`, `MODES`, `NODES`, `NAUTIC_SERVICES`, `TERMINALS`, and optionally `SCENARIOS` and `SOURCES`.
+3. Add `valencia/images/banner-valencia.jpg` (about 1706 × 922) and `image/card-valencia.jpg`. Use only images owned by or licensed to Escola Europea.
+4. Add one entry to `PORTS` in `assets/js/ports.js`. The home cards, comparison table, port menu and corridor builder update from it. The network drawing in the home hero is edited by hand in `index.html`.
+5. Use "Pending" for any value without a confirmed source. Unknown is not zero.
+6. Test on desktop and mobile: card, map, profiles, links and dark mode.
 
-### 1. Duplicate an existing port folder
+Before publication, check that figures carry a source and a year, and that no confidential or personal information is included. Publish a community lead's name or photo only with their permission.
 
-Duplicate one of the existing folders, for example:
+### Updating the booklet
 
-```text
-barcelona/
-```
-
-Rename it using a simple lowercase slug:
-
-```text
-valencia/
-```
-
-Avoid spaces, uppercase letters and special characters in folder names.
-
----
-
-### 2. Update the port information
-
-Open the new port's `index.html` file and update the relevant configuration objects.
-
-Depending on the version of the page, these may include:
-
-```javascript
-CONFIG
-LEAD
-ARCHETYPES
-MODES
-NODES
-NAUTIC_SERVICES
-TERMINALS
-```
-
-Replace the existing information with verified data for the new port.
-
-The information should be reviewed before publication, particularly:
-
-* Port name.
-* Country and region.
-* Geographic coordinates.
-* Transport connections.
-* Terminal information.
-* Port operators.
-* Infrastructure.
-* Annual traffic data.
-* Sustainability indicators.
-* Contact information.
-* Images and logos.
-
----
-
-### 3. Add the port banner
-
-Place the relevant image inside the new port's image directory:
-
-```text
-valencia/images/banner-valencia.jpg
-```
-
-Update the corresponding CSS rule:
-
-```css
-#hero .hero-photo {
-  background-image: url("./images/banner-valencia.jpg");
-}
-```
-
-Images should be appropriately licensed or owned by Escola Europea – Intermodal Transport.
-
-Do not upload copyrighted images without the necessary authorisation.
-
----
-
-### 4. Add the port to the main landing page
-
-Open the root `index.html` and add the new port to the `PORTS` array:
-
-```javascript
-{
-  slug: "valencia",
-  name: "Valencia",
-  region: "Western Mediterranean · Spain",
-  flag: "ES",
-  color: "#1E6BB8",
-  scene: "scene-port",
-  live: true,
-  stats: [
-    { v: "—", k: "Members" },
-    { v: "—", k: "Terminals" },
-    { v: "—", k: "TEU/year" }
-  ]
-}
-```
-
-Use:
-
-```javascript
-live: true
-```
-
-when the port page is complete and publicly available.
-
-Use:
-
-```javascript
-live: false
-```
-
-when the port should appear as **Coming soon**.
-
----
-
-### 5. Verify internal links
-
-Confirm that the card points to the correct folder:
-
-```text
-valencia/index.html
-```
-
-All links should use relative paths so the website works correctly on GitHub Pages and other static hosting services.
-
----
-
-### 6. Test the page
-
-Before publication, verify:
-
-* The port card opens correctly.
-* The page works on desktop and mobile.
-* The interactive map loads.
-* Images and icons are displayed.
-* There are no broken links.
-* Statistics and descriptions are accurate.
-* External links open correctly.
-* No confidential or personal information has been included.
-* Copyright and attribution requirements are respected.
+Put the new PDF in `assets/booklet/`, then update its file name in `index.html` and `assets/js/pvw.js`, and the cover in `assets/img/booklet-cover.jpg`.
 
 ---
 
@@ -264,7 +116,7 @@ The project is built as a static website using:
 * CSS3.
 * Vanilla JavaScript.
 * Leaflet.js for interactive maps.
-* CARTO Voyager map tiles.
+* OpenStreetMap map tiles.
 * Google Fonts.
 * Inline JavaScript configuration objects.
 * GitHub Pages for static hosting.
@@ -277,7 +129,7 @@ The current version does not require:
 * A database.
 * Server-side authentication.
 
-Each page stores its information directly within its HTML and JavaScript structure.
+Each port page stores its own data; design and behaviour are shared in `assets/`.
 
 ---
 
@@ -335,7 +187,7 @@ https://<organisation>.github.io/<repository>/
 For this repository:
 
 ```text
-https://portvirtualworld.github.io/portvirtualworld/
+https://portvirtuallab.github.io/portvirtualworld/
 ```
 
 ---
@@ -381,7 +233,7 @@ Logos, names and visual identities must not be altered, redistributed or used in
 The project may include or connect to third-party technologies and resources, such as:
 
 * Leaflet.js.
-* CARTO map tiles.
+* OpenStreetMap map data and tiles.
 * Google Fonts.
 * Publicly available geographic information.
 * External institutional websites.

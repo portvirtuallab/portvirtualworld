@@ -3,212 +3,149 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Port Virtual World by PVL.ONE — compare port communities through a common digital-twin methodology.">
-  <title>Port Virtual World — Select a Port</title>
+  <title>Port Virtual World | Design the community before you operate it</title>
+  <meta name="description" content="Port Virtual World by Escola Europea: explore and compare port communities mapped with one common method, build green corridors and download the booklet.">
+  <meta property="og:title" content="Port Virtual World">
+  <meta property="og:description" content="Design the community before you operate it. Real port communities, one common method.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.png">
+  <script>try{document.documentElement.dataset.dark=localStorage.getItem("pvw-dark")||"0"}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Mulish:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --navy:#0F3B7A; --navy-deep:#061E43; --blue:#1E6BB8; --sky:#4DB8E8;
-      --orange:#E85A2B; --yellow:#F4B92E; --green:#2E8B57;
-      --ink:#0C1A33; --ink-2:#31405A; --mute:#6B7A90; --line:#DDE5F0;
-      --paper:#F6F8FB; --paper-2:#EDF3FA; --white:#FFFFFF;
-      --f-body:'Mulish',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
-      --r-md:14px; --r-lg:22px;
-      --sh-sm:0 2px 8px rgba(8,38,86,.07);
-      --sh-md:0 16px 36px rgba(8,38,86,.14),0 3px 10px rgba(8,38,86,.06);
-    }
-    html[data-dark="1"]{
-      --ink:#EAF0FA; --ink-2:#B8C4DA; --mute:#8496B3; --line:#213453;
-      --paper:#081326; --paper-2:#0C1B33; --white:#102346;
-    }
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
-    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-    .ico{width:1em;height:1em;display:inline-block;vertical-align:-.125em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-    header{height:60px;background:var(--navy-deep);display:flex;align-items:center;padding:0 2.5rem;position:sticky;top:0;z-index:100;box-shadow:0 2px 18px rgba(0,0,0,.25)}
-    .logo{font-family:var(--f-mono);font-size:1.18rem;font-weight:600;color:#fff;display:flex;align-items:center;gap:2px}
-    .logo-dot{color:var(--sky)}
-    .logo-tag{margin-left:12px;font-size:.7rem;font-weight:600;color:rgba(255,255,255,.48);letter-spacing:.7px;text-transform:uppercase;padding:3px 9px;border:1px solid rgba(255,255,255,.13);border-radius:999px}
-    .hdr-actions{margin-left:auto;display:flex;gap:10px}
-    .btn-icon{width:36px;height:36px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:9px;color:rgba(255,255,255,.76);cursor:pointer;display:grid;place-items:center;font-size:1rem;transition:.2s ease}
-    .btn-icon:hover{background:rgba(255,255,255,.16);color:#fff}
-    .btn-icon:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-    #hero{background:linear-gradient(135deg,#061E43 0%,#0B3A78 55%,#1467AC 100%);color:#fff;padding:5.2rem 2.5rem 4.4rem;position:relative;overflow:hidden}
-    #hero .waves{position:absolute;inset:0;opacity:.6;pointer-events:none}
-    #hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 75% 30%,rgba(77,184,232,.18) 0 1px,transparent 1.5px);background-size:24px 24px;mask-image:linear-gradient(90deg,transparent 20%,#000 100%)}
-    .hero-inner{max-width:790px;position:relative;z-index:1}
-    .hero-label{display:inline-block;font-family:var(--f-mono);font-size:.7rem;color:var(--sky);letter-spacing:2px;text-transform:uppercase;background:rgba(77,184,232,.12);padding:5px 12px;border-radius:999px;margin-bottom:1.25rem;border:1px solid rgba(77,184,232,.28)}
-    #hero h1{font-size:clamp(2.15rem,4.8vw,3.5rem);font-weight:900;line-height:1.08;letter-spacing:-.8px;margin-bottom:1.25rem;max-width:720px}
-    #hero p{font-size:1.05rem;opacity:.76;max-width:600px}
-    .sec{padding:4.5rem 2.5rem}
-    .sec-inner{max-width:1140px;margin:0 auto}
-    .sec-head{display:flex;align-items:center;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
-    .sec-head h2{font-size:1.65rem;font-weight:900;letter-spacing:-.35px;display:flex;align-items:center;gap:.62rem}
-    .sec-head h2 .ico{font-size:1.42rem;color:var(--blue)}
-    .count{font-family:var(--f-mono);font-size:.72rem;color:var(--mute);background:var(--paper-2);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
-    .sec-sub{font-size:.94rem;color:var(--mute);margin-bottom:2.4rem;max-width:760px}
-    .port-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1.5rem}
-    .port-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-sm);overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
-    .port-card:hover{transform:translateY(-6px);box-shadow:var(--sh-md);border-color:rgba(77,184,232,.85)}
-    .port-card:focus-visible{outline:3px solid rgba(77,184,232,.55);outline-offset:3px}
-    .port-card.soon{opacity:.7;pointer-events:none}
-    /* All port photographs use the same fixed container. Images are cropped with object-fit:cover,
-       so cards keep exactly the same dimensions regardless of the source image ratio. */
-    .port-banner{height:170px;position:relative;display:flex;align-items:flex-end;padding:1rem;color:#fff;overflow:hidden;background:linear-gradient(180deg,var(--sky-a,#5fb5ee) 0%,var(--sky-b,#2468ac) 100%)}
-    .port-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,30,67,.02) 20%,rgba(6,30,67,.38) 100%);z-index:1;pointer-events:none}
-    .port-banner::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);z-index:2;pointer-events:none}
-    .port-photo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:var(--image-position,center);transition:transform .5s ease,filter .3s ease}
-    .port-card:hover .port-photo{transform:scale(1.035)}
-    .port-photo-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:1.5rem;text-align:center;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.5px;color:rgba(255,255,255,.78);background:linear-gradient(135deg,var(--sky-a,#5fb5ee),var(--sky-b,#2468ac))}
-    .port-flag{position:relative;z-index:3;margin-left:auto;font-family:var(--f-mono);font-size:.67rem;font-weight:600;letter-spacing:.5px;background:rgba(6,30,67,.68);border:1px solid rgba(255,255,255,.28);padding:3px 10px;border-radius:999px;backdrop-filter:blur(5px)}
-    .port-body{padding:1.25rem 1.25rem 1.35rem;flex:1;display:flex;flex-direction:column}
-    .port-name{font-size:1.28rem;font-weight:900;letter-spacing:-.35px}
-    .port-region{font-family:var(--f-mono);font-size:.7rem;color:var(--mute);margin:2px 0 .35rem}
-    .port-tagline{font-size:.72rem;color:var(--blue);font-weight:800;letter-spacing:.55px;text-transform:uppercase;margin-bottom:1rem}
-    .port-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:1.1rem}
-    .port-stat{min-width:0;padding-right:.45rem;border-right:1px solid var(--line)}
-    .port-stat:last-child{border-right:0}
-    .port-stat .v{font-size:1.12rem;font-weight:900;color:var(--navy);line-height:1.15;white-space:nowrap}
-    html[data-dark="1"] .port-stat .v{color:#8CCBF2}
-    .port-stat .k{font-size:.65rem;color:var(--mute);margin-top:3px;line-height:1.25}
-    .port-cta{margin-top:auto;display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:.85rem;color:var(--blue)}
-    .port-cta .ico{font-size:1rem;transition:transform .2s}
-    .port-card:hover .port-cta .ico{transform:translateX(4px)}
-    .port-badge-soon{margin-top:auto;font-family:var(--f-mono);font-size:.68rem;font-weight:600;text-transform:uppercase;color:var(--mute);background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;align-self:flex-start}
-    #method{background:var(--paper-2)}
-    .method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
-    .method-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:1.3rem;box-shadow:var(--sh-sm)}
-    .method-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;margin-bottom:.85rem}
-    .method-name{font-size:1rem;font-weight:900;margin-bottom:.35rem}
-    .method-desc{font-size:.83rem;color:var(--ink-2)}
-    footer{background:var(--navy-deep);color:rgba(255,255,255,.38);text-align:center;padding:2.5rem 2rem;font-size:.78rem;font-family:var(--f-mono)}
-    footer b{color:rgba(255,255,255,.68)}
-    .foot-links{margin-bottom:.75rem;display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap}
-    .foot-links a{color:rgba(255,255,255,.58);text-decoration:none}
-    .foot-links a:hover{color:#fff}
-    .data-note{margin-top:.55rem;font-size:.68rem;color:rgba(255,255,255,.3)}
-    @media (max-width:700px){header,.sec,#hero{padding-left:1.2rem;padding-right:1.2rem}.logo-tag{display:none}.sec{padding-top:3.5rem;padding-bottom:3.5rem}.port-banner{height:156px}}
-  </style>
+  <link rel="stylesheet" href="assets/css/pvw.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></symbol>
-  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20C4 10 12 4 20 4c0 10-8 16-16 16zM4 20c3-6 7-9 12-11"/></symbol>
-</defs></svg>
-<header>
-  <div class="logo">pvl<span class="logo-dot">.one</span></div>
-  <span class="logo-tag">Port Virtual World</span>
-  <div class="hdr-actions"><button class="btn-icon" id="theme-btn" title="Toggle dark mode" aria-label="Toggle light or dark mode">☾</button></div>
-</header>
-<section id="hero">
-  <svg class="waves" viewBox="0 0 1440 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-    <g fill="none" stroke="#4DB8E8" stroke-opacity=".2" stroke-width="1">
-      <path d="M1440 40C1150 60 1050 180 1180 300c100 80 260 60 260 60"/><path d="M1440 60c-320 25-430 140-280 260 110 80 280 60 280 60"/><path d="M1440 80c-350 30-470 140-300 260 120 80 300 60 300 60"/><path d="M1440 20c-260 15-350 140-240 260 90 80 240 60 240 60"/>
-    </g>
-  </svg>
-  <div class="hero-inner">
-    <div class="hero-label">Port Virtual World · PVL.ONE</div>
-    <h1>Choose a port community to explore</h1>
-    <p>Every community is mapped with the same method — operators, terminals and services — so ports can be compared, combined and simulated as green corridors.</p>
-  </div>
-</section>
-<section class="sec" id="ports">
-  <div class="sec-inner">
-    <div class="sec-head"><h2><svg class="ico"><use href="#i-globe"/></svg> Port Communities</h2><span class="count" id="ports-count"></span></div>
-    <p class="sec-sub">Select a city to open its operational digital twin: transport modes, terminals, operator archetypes, carbon profiles and map.</p>
-    <div class="port-grid" id="port-grid"></div>
-  </div>
-</section>
-<section class="sec" id="method">
-  <div class="sec-inner">
-    <div class="sec-head"><h2><svg class="ico"><use href="#i-layers"/></svg> One Method, Every Port</h2></div>
-    <p class="sec-sub">The same structure applies everywhere — that is what makes port communities comparable across the network.</p>
-    <div class="method-grid">
-      <div class="method-card"><div class="method-ico" style="background:#1E6BB818;color:#1E6BB8"><svg class="ico"><use href="#i-box"/></svg></div><div class="method-name">7 Operator Archetypes</div><div class="method-desc">Terminals, vessel services, transport, trade, public bodies, digital and complementary services.</div></div>
-      <div class="method-card"><div class="method-ico" style="background:#2E8B5718;color:#2E8B57"><svg class="ico"><use href="#i-layers"/></svg></div><div class="method-name">4 Comparable Dimensions</div><div class="method-desc">Identity, Equipment, Relationships and Carbon Footprint — the same profile for every operator.</div></div>
-      <div class="method-card"><div class="method-ico" style="background:#E85A2B18;color:#E85A2B"><svg class="ico"><use href="#i-leaf"/></svg></div><div class="method-name">Green Corridor Ready</div><div class="method-desc">Swap fuels, add OPS, recalculate CO₂ per TEU and check EU ETS exposure per route.</div></div>
-    </div>
-  </div>
-</section>
-<footer>
-  <div class="foot-links"><a href="https://pvl.one" target="_blank" rel="noopener">pvl.one</a><a href="https://plika.org" target="_blank" rel="noopener">plika.org</a></div>
-  <p>© 2026 <b>Escola Europea – Intermodal Transport</b> · PVL.ONE Port Virtual World</p>
-  <p class="data-note">Traffic figures shown are the latest annual values used in this edition; mapped members and terminals are PVW dataset values.</p>
-</footer>
-<script>
-/* Folder in the repo that holds the port photographs.
-   Change this single line if you ever rename the folder. */
-const IMG_BASE = "image/";
+<body data-base="./" data-page="home">
+<main id="main" class="home">
 
-const PORTS = [
-  {
-    slug:"barcelona", name:"Barcelona", region:"Western Mediterranean · Spain", flag:"ES",
-    tagline:"Mediterranean Gateway to Europe", skyA:"#63B4EC", skyB:"#1E6BB8",
-    image:"card-barcelona.jpg",
-    imagePosition:"center 55%",
-    live:true,
-    stats:[{v:"31",k:"Mapped members"},{v:"10",k:"Terminals"},{v:"3.73M",k:"TEU · 2025"}]
-  },
-  {
-    slug:"palermo", name:"Palermo", region:"Central Mediterranean · Italy", flag:"IT",
-    tagline:"The Crossroads of the Mediterranean", skyA:"#7ABFE6", skyB:"#315F9A",
-    image:"card-palermo.jpg",
-    imagePosition:"center 45%",
-    live:true,
-    stats:[{v:"27",k:"Mapped members"},{v:"8",k:"Terminals"},{v:"620K",k:"TEU · PVW dataset"}]
-  },
-  {
-    slug:"civitavecchia", name:"Civitavecchia", region:"Tyrrhenian Sea · Italy", flag:"IT",
-    tagline:"The Port of Emperors", skyA:"#79B8DE", skyB:"#2D6B9F",
-    image:"card-civitavecchia.jpg",
-    imagePosition:"center 42%",
-    live:true,
-    stats:[{v:"6",k:"Mapped members"},{v:"6",k:"Terminals"},{v:"114.7K",k:"TEU · 2025"}]
-  },
-  {
-    slug:"rotterdam", name:"Rotterdam", region:"North Sea · Netherlands", flag:"NL",
-    tagline:"Europe's Smart Logistics Hub", skyA:"#68B5D1", skyB:"#1F6F78",
-    image:"card-rotterdam.jpg",
-    imagePosition:"center 58%",
-    live:true,
-    stats:[{v:"—",k:"Mapped members"},{v:"—",k:"Terminals"},{v:"14.25M",k:"TEU · 2025"}]
-  }
-];
-function isPlaceholder(url){
-  return !url || url.startsWith('PASTE_');
-}
-function imageSrc(p){
-  // Absolute URLs are used as-is; plain file names are resolved inside IMG_BASE.
-  return /^(https?:)?\/\//.test(p.image) ? p.image : IMG_BASE + p.image;
-}
-function portImage(p){
-  if(isPlaceholder(p.image)){
-    return `<div class="port-photo-placeholder">Add image file name in PORTS → ${p.slug} → image</div>`;
-  }
-  return `<img class="port-photo" src="${imageSrc(p)}" alt="${p.name} city and port community" loading="lazy" decoding="async" style="--image-position:${p.imagePosition || 'center'}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="port-photo-placeholder" style="display:none">Image unavailable — check ${imageSrc(p)}</div>`;
-}
-const grid=document.getElementById('port-grid');
-const live=PORTS.filter(p=>p.live).length;
-document.getElementById('ports-count').textContent=`${live} live · ${PORTS.length} total`;
-grid.innerHTML=PORTS.map(p=>{
-  const banner=`<div class="port-banner" style="--sky-a:${p.skyA};--sky-b:${p.skyB}">${portImage(p)}<span class="port-flag">${p.flag}</span></div>`;
-  const stats=p.stats.map(s=>`<div class="port-stat"><div class="v">${s.v}</div><div class="k">${s.k}</div></div>`).join('');
-  if(p.live){return `<a class="port-card" href="./${p.slug}/" aria-label="Open ${p.name} port community">${banner}<div class="port-body"><div class="port-name">${p.name}</div><div class="port-region">${p.region}</div><div class="port-tagline">${p.tagline}</div><div class="port-stats">${stats}</div><span class="port-cta">Open port <svg class="ico"><use href="#i-arrow"/></svg></span></div></a>`}
-  return `<div class="port-card soon">${banner}<div class="port-body"><div class="port-name">${p.name}</div><div class="port-region">${p.region}</div><div class="port-tagline">${p.tagline}</div><span class="port-badge-soon">Coming soon</span></div></div>`;
-}).join('');
-document.getElementById('theme-btn').addEventListener('click',()=>{
-  const root=document.documentElement;
-  const next=root.getAttribute('data-dark')==='1'?'0':'1';
-  root.setAttribute('data-dark',next);
-  document.getElementById('theme-btn').textContent=next==='1'?'☀':'☾';
-});
+  <section class="home-hero"><div class="wrap">
+    <div>
+      <h1>Design the community before you operate it.</h1>
+      <p>Work with data from <b>real port communities</b> to build your own connections and case studies. Every port is mapped with the same method, so communities can be compared, combined and simulated as green corridors.</p>
+      <div class="actions">
+        <a class="btn btn-yellow" href="#ports">Choose a port community</a>
+        <a class="btn btn-ghost" href="assets/booklet/PVW-Booklet-v3.pdf" download>Download the booklet</a>
+      </div>
+    </div>
+    <svg class="net" viewBox="0 0 460 430" role="group" aria-label="The network: five port communities">
+      <g><line x1="165" y1="60" x2="235" y2="205"/><line x1="165" y1="60" x2="85" y2="265"/><line x1="235" y1="205" x2="85" y2="265"/><line x1="235" y1="205" x2="285" y2="275"/><line x1="285" y1="275" x2="310" y2="370"/><line x1="85" y1="265" x2="310" y2="370"/><line x1="85" y1="265" x2="285" y2="275"/></g>
+      <a href="rotterdam/index.html"><circle cx="165" cy="60" r="12"/><text x="187" y="59">Rotterdam</text><text class="sub" x="187" y="78">North Sea</text></a>
+      <a href="genoa/index.html" class="dev"><circle cx="235" cy="205" r="12"/><text x="257" y="200">Genoa</text><text class="sub" x="257" y="219">In development</text></a>
+      <a href="barcelona/index.html"><circle cx="85" cy="265" r="12"/><text x="20" y="302">Barcelona</text><text class="sub" x="20" y="321">Western Med</text></a>
+      <a href="civitavecchia/index.html"><circle cx="285" cy="275" r="12"/><text x="307" y="280">Civitavecchia</text><text class="sub" x="307" y="299">Tyrrhenian Sea</text></a>
+      <a href="palermo/index.html"><circle cx="310" cy="370" r="12"/><text x="332" y="375">Palermo</text><text class="sub" x="332" y="394">Central Med</text></a>
+    </svg>
+  </div></section>
+
+  <section class="sec" id="ports"><div class="wrap">
+    <div class="sec-head"><h2>Port communities</h2><span class="count" id="ports-count"></span></div>
+    <p class="lede">Open a city to explore its operational digital twin: terminals, transport modes, services and map.</p>
+    <div class="port-grid" id="port-grid"></div>
+  </div></section>
+
+  <section class="sec alt" id="compare"><div class="wrap">
+    <div class="sec-head"><h2>Compare the ports</h2></div>
+    <p class="lede">One structure makes different ports readable side by side.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Port comparison table"><table id="cmp"></table></div>
+    <p class="note">“Pending” means no confirmed figure in this edition: unknown is not zero. Reference years differ where indicated, so read the figures as orientation, not as a ranking.</p>
+  </div></section>
+
+  <section class="sec" id="method"><div class="wrap">
+    <div class="sec-head"><h2>One method, every port</h2></div>
+    <p class="lede">The heart of PVW is a metamodel: a common template that every community fills with its own evidence. If the same model describes Genoa and Civitavecchia, it can describe every port.</p>
+    <div class="grid g3">
+      <div class="card"><span class="big">7</span><h3>Operator archetypes</h3><p>Terminals, vessel services, transport, trade, public bodies, digital and complementary services.</p></div>
+      <div class="card"><span class="big">4</span><h3>Comparable dimensions</h3><p>Identity, Equipment, Relationships and Carbon footprint: the same profile for every operator.</p></div>
+      <div class="card"><span class="big">10</span><h3>Building blocks</h3><p>From identity and geography to scenarios and learning, listed below.</p></div>
+    </div>
+    <ol class="meta-list">
+      <li><div><b>Identity</b><span>Name, territory, scope, local owner</span></div></li>
+      <li><div><b>Geography</b><span>Port, airport, inland terminals, corridors</span></div></li>
+      <li><div><b>Organisations</b><span>Seven actor families</span></div></li>
+      <li><div><b>Roles and relations</b><span>Exchanges, dependencies, incentives</span></div></li>
+      <li><div><b>Processes and services</b><span>Import, export, customs, payment</span></div></li>
+      <li><div><b>Rules</b><span>Procedures, conditions, restrictions</span></div></li>
+      <li><div><b>Resources</b><span>Equipment, systems, capacity</span></div></li>
+      <li><div><b>Data and KPIs</b><span>Time, cost, emissions, resilience</span></div></li>
+      <li><div><b>Scenarios</b><span>Changes to test together</span></div></li>
+      <li><div><b>Learning</b><span>Links to PVL activities</span></div></li>
+    </ol>
+    <div class="legend" aria-label="Evidence status">
+      <div><span class="badge ok">Verified</span> confirmed by a responsible entity</div>
+      <div><span class="badge info">Modelled</span> from checked data and explicit assumptions</div>
+      <div><span class="badge info">Simulated</span> for learning, inspired by reality</div>
+      <div><span class="badge warn">In development</span> research pending</div>
+    </div>
+  </div></section>
+
+  <section class="yellow-band" id="corridor"><div class="wrap">
+    <div><h2>Green needs digital.</h2><p>Connect two ports and see whether the corridor can give the client one door-to-door CO₂e figure, or where it breaks.</p></div>
+    <a class="btn btn-navy" href="corridor/index.html">Build a corridor</a>
+  </div></section>
+
+  <section class="sec" id="booklet"><div class="wrap booklet">
+    <a class="booklet-cover" href="assets/booklet/PVW-Booklet-v3.pdf" target="_blank" rel="noopener"><img src="assets/img/booklet-cover.jpg" alt="Cover of the Port Virtual World concept booklet. Opens the PDF." loading="lazy"></a>
+    <div>
+      <div class="sec-head"><h2>The Port Virtual World booklet</h2></div>
+      <p class="lede" style="margin-bottom:0">The whole concept in 16 pages, ready to share with your port community or training team.</p>
+      <ul id="booklet-list"></ul>
+      <div class="actions">
+        <a class="btn btn-yellow" id="booklet-dl" href="assets/booklet/PVW-Booklet-v3.pdf" download>Download the booklet</a>
+        <a class="btn btn-line" href="assets/booklet/PVW-Booklet-v3.pdf" target="_blank" rel="noopener">Read online</a>
+      </div>
+      <p class="note">PDF · 9.2 MB · English · Concept booklet, November 2026</p>
+    </div>
+  </div></section>
+
+  <section class="sec alt" id="pvl"><div class="wrap">
+    <div class="sec-head"><h2>PVW designs the community. PVL brings it to life.</h2></div>
+    <div class="grid g3" style="margin-top:1.4rem">
+      <div class="card"><h3>Port Virtual World: design</h3><p>Model, compare and explore the organisations, roles, relationships, processes and rules of a real community, and the scenarios worth testing.</p></div>
+      <div class="card"><h3>Port Virtual Lab: experience</h3><p>Teams of learners run quotations, documents and incidents with a real ERP, on cases from that same community.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec navy-sec" id="join"><div class="wrap">
+    <div class="sec-head"><h2>Four ways into Port Virtual World</h2></div>
+    <p class="lede">Every collaboration begins with an agreed scope, one question and one responsible team.</p>
+    <div class="grid g4">
+      <div class="card"><h3>Map a community</h3><p>Represent your ecosystem: actors, services, handoffs and hinterland connections, with sources for every claim.</p></div>
+      <div class="card"><h3>Explore a change</h3><p>Frame a governance, capacity or resilience question with its options and explicit assumptions.</p></div>
+      <div class="card"><h3>Learn with PVL</h3><p>Turn the community into training cases for students, teachers and professionals.</p></div>
+      <div class="card"><h3>Going Digital for Ports</h3><p>The executive programme for port leaders: smart ports, AI, operational twins and data sharing.</p></div>
+    </div>
+    <div class="join-row"><span>What would your community like to understand?</span><a class="btn btn-yellow" href="mailto:info@escolaeuropea.eu?subject=Port%20Virtual%20World">Book a design conversation</a></div>
+  </div></section>
+</main>
+
+<script src="assets/js/ports.js"></script>
+<script src="assets/js/pvw.js"></script>
+<script>
+(function () {
+  const dev = PORTS.filter(p => p.status[0] === "In development").length;
+  $("ports-count").textContent = `${PORTS.length - dev} open, ${dev} in development`;
+
+  $("port-grid").innerHTML = PORTS.map((p, i) => `<a class="port-card ${i > 2 ? "wide" : ""}" href="${p.slug}/index.html">
+    <figure><img src="${p.image}" alt="" loading="lazy" style="object-position:${p.pos}"></figure>
+    <div class="pc-body"><div class="pc-top"><h3>${p.name}</h3><span class="badge ${p.status[1]}">${p.status[0]}</span></div>
+      <div class="pc-region">${p.region}</div><div class="pc-tag">${p.tagline}</div>
+      <div class="pc-stats">${p.stats.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
+      <span class="pc-go">Open port ${ic("i-arrow")}</span></div></a>`).join("");
+
+  const val = v => !v || v === "—" ? '<span class="na">Pending</span>' : v;
+  const rows = [
+    ["Status", p => `<span class="badge ${p.status[1]}">${p.status[0]}</span>`], ["Region", p => p.region],
+    ["Containers (TEU)", p => `${p.stats[2][0]} <span class="na">(${p.stats[2][1].replace("TEU · ", "")})</span>`],
+    ["Cargo (tonnes per year)", p => val(p.compare.tonnes)], ["Passengers per year", p => val(p.compare.pax)], ["Rail share", p => val(p.compare.rail)],
+    ["Terminals mapped", p => val(p.stats[1][0])], ["Members mapped", p => val(p.stats[0][0])]
+  ];
+  $("cmp").innerHTML = `<thead><tr><th scope="col">Indicator</th>${PORTS.map(p => `<th scope="col"><a href="${p.slug}/index.html">${p.name}</a></th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th>${PORTS.map(p => `<td>${r[1](p)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+
+  $("booklet-list").innerHTML = ["Why ports need a community model, not five separate systems", "The metamodel, its ten blocks and the two-layer port configuration", "Scenarios to test before investing, with one worked in depth", "The Genoa example and four ways to collaborate"].map(t => `<li>${ic("i-check")}<span>${t}</span></li>`).join("");
+  $("booklet-dl").insertAdjacentHTML("afterbegin", ic("i-download"));
+  if (location.hash.length > 1 && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
+})();
 </script>
 </body>
 </html>

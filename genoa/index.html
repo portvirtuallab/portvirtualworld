@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-dark="0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genoa Port Community | Port Virtual World</title>
+  <meta name="description" content="Genoa port community in Port Virtual World: terminals, transport modes, services, map and scenarios, mapped with one common method.">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <script>try{document.documentElement.dataset.dark=localStorage.getItem("pvw-dark")||"0"}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Mulish:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../assets/css/pvw.css">
+  <!-- Signature colours of this port -->
+  <style>:root{--accent:#C8372D;--accent-deep:#7C1D1A}</style>
+</head>
+<body data-base="../" data-page="port" data-port="genoa">
+<main id="main"><noscript>This page needs JavaScript to show the port data.</noscript></main>
+
+<!-- ═══ DATA: edit everything in this block. The layout lives in ../assets ═══ -->
+<script>
+/* GENOA: IN DEVELOPMENT.
+   Public facts taken from the Western Ligurian Sea Port Authority website (portsofgenoa.com),
+   read on 15 December 2026. Nothing here has been validated by the Genoa community yet.
+   Fields without a public, port-only figure stay "Pending": unknown is not zero. */
+const CONFIG = {
+  hero: {
+    label: "Genoa Port Community",
+    title: "The reference community for the metamodel",
+    sub:   "The Genoa port basins and Pra', on the Ligurian Sea: container, Ro-Ro, bulk, oil, cruise and ferry terminals serving the industrial heartland of Northern Italy.",
+    pills: []
+  },
+  community: {
+    name: "Genoa Port Community",
+    desc: "Ligurian Sea · Sampierdarena, Old Port, Multedo and Pra'",
+    note: "Scope: Genoa and Pra' only. The wider Western Ligurian Sea system, which also includes Savona and Vado Ligure, handled 2,999,486 TEU, 62.9M tonnes and 5.04M passengers in 2025; those totals are kept separate.",
+    stats: [
+      { icon:"i-container", val:"14",      lbl:"Terminals mapped" },
+      { icon:"i-teu",       val:"2.4M",    lbl:"TEU / year (2025)" },
+      { icon:"i-briefcase", val:"Pending", lbl:"Member companies" },
+      { icon:"i-box",       val:"Pending", lbl:"Tonnes / year, Genoa only" },
+      { icon:"i-pax",       val:"Pending", lbl:"Passengers / year, Genoa only" },
+      { icon:"i-percent",   val:"Pending", lbl:"Rail share, Genoa only" }
+    ]
+  },
+  map: { center:[44.4085, 8.848], zoom:12 }
+};
+
+/* No name is published until the local representative confirms profile, photo and permission. */
+const LEAD = {
+  name:     "To be confirmed",
+  title:    "Genoa community representative",
+  photo:    "",
+  initials: "GE",
+  bio:      "The local interview with the Genoa community is the next step. The profile will appear here once the representative has confirmed their title, affiliation and permission to publish.",
+  contacts: [{ label:"Contribute to the Genoa model", href:"mailto:info@escolaeuropea.eu" }]
+};
+
+const ARCHETYPES = [
+  { n:"01", icon:"i-container", name:"Port Terminals",
+    desc:"Facilities where the vessel meets the shore: cargo handling, storage and intermodal connection.",
+    tags:["Container","Multipurpose","Ro-Ro","Metals","Forest products","Dry bulk","Oil","Liquid bulk","Cruise","Ferry"] },
+  { n:"02", icon:"i-anchor", name:"Services to Vessel",
+    desc:"Nautical and operational assistance to the ship during its port call.",
+    tags:["Pilotage","Towage","Mooring","Boatmen","Bunkering","MARPOL","Ship repair"] },
+  { n:"03", icon:"i-truck", name:"Transport Operators",
+    desc:"Operators moving cargo to and from the port's hinterland.",
+    tags:["Port rail shunting","Rail operators","Road hauliers","Forwarders"] },
+  { n:"04", icon:"i-briefcase", name:"Trade Operators",
+    desc:"Cargo owners and commercial players that generate the flows.",
+    tags:["Shippers","Importers","Exporters","Traders"] },
+  { n:"05", icon:"i-bank", name:"Public Administrations",
+    desc:"Authorities that regulate, inspect and govern port activity.",
+    tags:["Western Ligurian Sea Port Authority","Customs","Maritime captaincy","Border inspection"] },
+  { n:"06", icon:"i-chip", name:"Digital Services",
+    desc:"Providers of the digital layer that connects and integrates the whole community.",
+    tags:["Genoa Port Community System","Truck pre-notification","Terminal systems"] },
+  { n:"07", icon:"i-gear", name:"Complementary Services",
+    desc:"Support services that keep the port's daily operation running.",
+    tags:["Banking","Insurance","Container repair","Security","Training"] }
+];
+
+const DIMENSIONS = [
+  { tag:"D1", name:"Identity",         desc:"Name, location, legal form, stakeholders, certifications and concession data." },
+  { tag:"D2", name:"Equipment",        desc:"Berths, cranes, warehouses, vehicles, IT, shore power and value-added services." },
+  { tag:"D3", name:"Relationships",    desc:"Inbound and outbound flows, public-sector links, IT integrations, clients and PCS connections." },
+  { tag:"D4", name:"Carbon Footprint", desc:"CO₂, reduction trajectory, alternative fuels, cold ironing and EU ETS exposure. Not yet collected for Genoa." }
+];
+
+const MODES = [
+  { id:"maritime", name:"Maritime / Port Terminals", icon:"i-ship",  present:true, company:"PSA · MSC · Spinelli · Messina · Steinweg · GNV",
+    services:["Pilotage","Towage","Mooring","Bunkering","MARPOL","Dock labour","Ship repair"] },
+  { id:"rail", name:"Rail",      icon:"i-train", present:true, company:"RFI · Fuorimuro (port shunting)",
+    services:["On-terminal rail links","Port shunting","Intermodal shuttles to inland terminals"] },
+  { id:"road", name:"Road",      icon:"i-truck", present:true, company:"Hinterland carriers",
+    services:["Direct motorway access","Warehousing and distribution","Truck parking","Gate pre-notification"] },
+  { id:"air",  name:"Air Cargo", icon:"i-plane", present:true, company:"Genova City Airport",
+    services:["To be confirmed with the community"] }
+];
+
+const POG = "https://www.portsofgenoa.com/en/port-basins-logistics/";
+const OP  = POG + "port-activities/operators/";
+
+const NODES = {
+  rail: [
+    { id:"rail-fuorimuro", name:"Fuorimuro Rail Yard", subtitle:"Sampierdarena basin · port rail yard", icon:"i-tracks",
+      lat:44.4083652, lng:8.8927419, source:POG + "intermodalism/rail-transport.html",
+      detail:{ specs:[
+        {k:"Tracks today",v:"9, of which 8 electrified"},
+        {k:"Planned",v:"7 electrified tracks of 750 m"},
+        {k:"Corridor",v:"North Sea–Rhine–Mediterranean (TEN-T)"},
+        {k:"Port shunting",v:"Fuorimuro Servizi di Manovra"},
+        {k:"Port system rail goal",v:"30% modal shift by 2030"}
+      ], operators:["RFI","Fuorimuro Servizi di Manovra"], equipment:[], carbon:null } }
+  ],
+  road: [
+    { id:"road-pde", name:"Pra' Distripark Europa", subtitle:"PDE · Logistics services behind the Pra' terminal", icon:"i-warehouse",
+      lat:44.4258409, lng:8.7706954, source:POG + "port-activities/logistic-service-providers.html",
+      detail:{ specs:[
+        {k:"Role",v:"Logistics platform"},
+        {k:"To Milan",v:"145 km"},{k:"To Turin",v:"170 km"},{k:"To Parma",v:"200 km"},{k:"To Verona",v:"280 km"}
+      ], operators:["Pra' Distripark Europa"], equipment:[], carbon:null } }
+  ],
+  air: [
+    { id:"air-goa", name:"Genova City Airport", subtitle:"Cristoforo Colombo · between the port and Pra'", icon:"i-plane",
+      lat:44.4148659, lng:8.8504147, source:POG + "intermodalism/air-transport.html",
+      detail:{ specs:[
+        {k:"Runway",v:"3,065 m"},{k:"To the port",v:"6 km"},{k:"Cargo volume",v:"Pending"}
+      ], operators:["Genova City Airport"], equipment:[], carbon:null } }
+  ]
+};
+
+const NAUTIC_SERVICES = [
+  { name:"Pilotage",            icon:"i-compass",   sub:"Corpo dei Piloti di Genova" },
+  { name:"Towage",              icon:"i-tug",       sub:"Rimorchiatori Riuniti" },
+  { name:"Mooring",             icon:"i-rope",      sub:"Gruppo Antichi Ormeggiatori (G.A.O.)" },
+  { name:"Boatmen",             icon:"i-ferry",     sub:"I Barcaioli delle Grazie" },
+  { name:"Bunkering",           icon:"i-fuel",      sub:"ESE · Getoil" },
+  { name:"Waste and MARPOL",    icon:"i-recycle",   sub:"A.O.C. · GE.AM. · Giuseppe Santoro · Oromare · Servizi Ecologici Porto di Genova" },
+  { name:"Dock labour",         icon:"i-users",     sub:"CULMV “Paride Batini”" },
+  { name:"Port rail shunting",  icon:"i-train",     sub:"Fuorimuro Servizi di Manovra" },
+  { name:"Dry docks and repair",icon:"i-gear",      sub:"Ente Bacini · San Giorgio del Porto · Amico & Co. and others" },
+  { name:"Container depot",     icon:"i-container", sub:"Nuovo Borgo Terminal Containers" },
+  { name:"Port Community System",icon:"i-chip",     sub:"Western Ligurian Sea Port Authority" },
+  { name:"Truck parking",       icon:"i-truck",     sub:"Autoparco Genova Sestri Ponente" }
+];
+
+const TERMINALS = [
+  { id:"psa-pra", mode:"maritime", name:"PSA Genova Pra'", subtitle:"Full container · Pra' basin", icon:"i-container",
+    lat:44.4219649, lng:8.7854537, source:OP + "freight/psa-genova-pra-terminal.html",
+    specs:[{k:"Quay",v:"1,675 m"},{k:"Depth",v:"15 m"},{k:"Area",v:"1,160,000 m²"},{k:"Berths",v:"4 full-container vessels"},{k:"Rail",v:"8 tracks of 1,200 m"}],
+    equipment:[{label:"Quay cranes",count:12},{label:"RTG cranes",count:31},{label:"Rail cranes (A-RMG)",count:4},{label:"Reach stackers",count:30},{label:"Prime movers",count:76},{label:"Reefer plugs",count:978}],
+    operators:["PSA"], carbon:null, status:null },
+  { id:"psa-sech", mode:"maritime", name:"PSA SECH", subtitle:"Full container · Calata Sanità", icon:"i-container",
+    lat:44.4047278, lng:8.9129377, source:OP + "freight/psa-sech.html",
+    specs:[{k:"Quay",v:"526 m"},{k:"Depth",v:"14.5 m"},{k:"Area",v:"186,311 m²"},{k:"Berths",v:"2 full-container vessels"},{k:"Rail",v:"6 tracks of 550 m"}],
+    equipment:[{label:"Quay cranes",count:5},{label:"RMG cranes",count:6},{label:"Rail cranes (RMG)",count:2},{label:"Reach stackers",count:17},{label:"Prime movers",count:22}],
+    operators:["PSA"], carbon:null, status:null },
+  { id:"bettolo", mode:"maritime", name:"Bettolo", subtitle:"Genoa Mediterranean Gateway · Calata Bettolo", icon:"i-container",
+    lat:44.4009480, lng:8.9112401, source:OP + "freight/bettolo-srl.html",
+    specs:[{k:"Quay",v:"464 m"},{k:"Depth",v:"16 m"},{k:"Area",v:"203,845 m²"},{k:"Main carrier",v:"MSC"},{k:"Rail",v:"6 tracks of 550 m"}],
+    equipment:[{label:"Mobile harbour cranes · 100 t",count:3},{label:"RMG cranes",count:3},{label:"Reach stackers",count:9},{label:"Terminal tractors",count:10},{label:"Reefer plugs",count:240}],
+    operators:["Bettolo – Genoa Mediterranean Gateway"], carbon:null, status:null },
+  { id:"gpt", mode:"maritime", name:"Genoa Port Terminal", subtitle:"Spinelli Group · Ponte Etiopia, Idroscalo, Calata Inglese, Massaua", icon:"i-anchor",
+    lat:44.4032429, lng:8.8996159, source:OP + "freight/gruppo-spinelli-–-genoa-port-terminal.html",
+    specs:[{k:"Quay",v:"1,330 m"},{k:"Depth",v:"14 m"},{k:"Area",v:"162,038 m²"},{k:"Berths",v:"4, with 3 Ro-Ro ramps"},{k:"Rail",v:"2 tracks of 400 m"}],
+    equipment:[{label:"Mobile cranes",count:10},{label:"Reach stackers",count:28},{label:"Mafi tractors",count:23},{label:"Reefer plugs",count:290}],
+    operators:["Spinelli Group","Hapag-Lloyd (49% stake, 2023)"], carbon:null, status:null },
+  { id:"imt", mode:"maritime", name:"Intermodal Marine Terminal", subtitle:"IMT, Messina Group · Ponte Nino Ronco and Canepa", icon:"i-ship",
+    lat:44.4072963, lng:8.8779984, source:OP + "freight/intermodal-marine-terminal-imt-messina-group.html",
+    specs:[{k:"Quay",v:"1,350 m"},{k:"Depth",v:"13 m"},{k:"Area",v:"245,000 + 64,000 m²"},{k:"Berths",v:"5 to 6"},{k:"Stacking",v:"12,000 TEU"},{k:"Rail",v:"5 on-terminal tracks"}],
+    equipment:[{label:"STS cranes",count:4},{label:"RMG cranes",count:2},{label:"Reach stackers",count:10},{label:"Forklifts",count:30},{label:"Tractors",count:20},{label:"Reefer plugs",count:200}],
+    operators:["Messina Group"], carbon:null, status:null },
+  { id:"tsg", mode:"maritime", name:"Terminal San Giorgio", subtitle:"Ro-Ro and multipurpose · Ponte Libia and Somalia", icon:"i-car",
+    lat:44.4059877, lng:8.8863580, source:OP + "freight/terminal-san-giorgio-srl.html",
+    specs:[{k:"Quay",v:"1,600 m"},{k:"Depth",v:"11 to 12 m"},{k:"Area",v:"206,000 m²"},{k:"Berths",v:"6 Lo-Lo and 3 Ro-Ro"},{k:"Calls",v:"About 900 per year"}],
+    equipment:[{label:"Mobile cranes",count:3},{label:"Reach stackers",count:10},{label:"Forklifts",count:25},{label:"Tugmasters",count:17},{label:"Mafi roll trailers",count:90},{label:"Reefer plugs",count:100}],
+    operators:["Ignazio Messina & C."], carbon:null, status:null },
+  { id:"gmt", mode:"maritime", name:"Genoa Metal Terminal", subtitle:"C. Steinweg – GMT · Ponte Eritrea", icon:"i-layers",
+    lat:44.4044608, lng:8.8940440, source:OP + "freight/c-steinweg-–-gmt.html",
+    specs:[{k:"Quay",v:"1,600 m"},{k:"Depth",v:"11 m"},{k:"Area",v:"79,318 m², 28,357 covered"},{k:"Cargo",v:"Metals, ferro-alloys, steel, coffee"},{k:"Rail",v:"500 m link"}],
+    equipment:[{label:"Cranes",count:4},{label:"Reach stackers",count:5},{label:"Forklifts",count:40},{label:"Semi-trailers",count:20}],
+    operators:["C. Steinweg – GMT"], carbon:null, status:null },
+  { id:"forest", mode:"maritime", name:"FO.RE.S.T.", subtitle:"Forest products · Ponte Somalia", icon:"i-box",
+    lat:44.4051116, lng:8.8902158, source:OP + "freight/fo-re-s-t-s-p-a.html",
+    specs:[{k:"Quay",v:"193 m"},{k:"Depth",v:"10 m"},{k:"Area",v:"15,500 m²"},{k:"Warehouse",v:"7,500 m²"},{k:"Cargo",v:"Pulp, kraft liner, reels, newsprint, timber"}],
+    equipment:[{label:"Gottwald 280E crane",count:1},{label:"Forklifts",count:10},{label:"Reach stacker",count:1}],
+    operators:["Campostano Group"], carbon:null, status:null },
+  { id:"rinfuse", mode:"maritime", name:"Terminal Rinfuse Genova", subtitle:"Dry bulk · Ponte Rubattino and Calata Giaccone", icon:"i-gear",
+    lat:44.4012816, lng:8.9090691, source:OP + "freight/terminal-rinfuse-genova.html",
+    remark:"Current status to confirm: the port authority lists this terminal, while OpenStreetMap labels the site as a former bulk terminal.",
+    specs:[{k:"Quay",v:"930 m"},{k:"Depth",v:"11.58 m"},{k:"Area",v:"98,359 m²"},{k:"Cargo",v:"Coal, salt, cement, minerals, biomass, steel"}],
+    equipment:[{label:"Gantry cranes",count:4},{label:"Cranes",count:4},{label:"Front loaders",count:9},{label:"Excavators",count:4}],
+    operators:["Terminal Rinfuse Genova"], carbon:null, status:null },
+  { id:"petroli", mode:"maritime", name:"Porto Petroli", subtitle:"Multedo oil terminal", icon:"i-oil",
+    lat:44.4229421, lng:8.8269430, source:OP + "freight/porto-petroli-s-p-a.html",
+    specs:[{k:"Piers",v:"Beta, Gamma, Delta"},{k:"Max draft",v:"14.1 m"},{k:"Area",v:"124,000 m² on land"},{k:"Products",v:"Crude oil, fuel oil, diesel, chemicals"},{k:"Volume",v:"About 15M tonnes per year"}],
+    equipment:[], operators:["Porto Petroli di Genova"], carbon:null, status:null },
+  { id:"silomar", mode:"maritime", name:"Silomar", subtitle:"Liquid bulk · Ponte Etiopia", icon:"i-drop",
+    lat:44.4058307, lng:8.8992590, source:OP + "freight/silomar-s-p-a.html",
+    specs:[{k:"Storage",v:"79,300 m³"},{k:"Area",v:"20,193 m²"},{k:"Cargo",v:"Vegetable oils, mineral oils, chemicals"},{k:"Rail",v:"1 track of 215 m"}],
+    equipment:[{label:"Tanks",count:79},{label:"Pipelines",count:14},{label:"Truck loading areas",count:12}],
+    operators:["Silomar"], carbon:null, status:null },
+  { id:"saar", mode:"maritime", name:"SAAR Depositi Portuali", subtitle:"Liquid bulk · Ponte Paleocapa", icon:"i-drop",
+    lat:44.4026370, lng:8.9171210, source:OP + "freight/saar-depositi-portuali-s-p-a.html",
+    specs:[{k:"Storage",v:"116,000 m³"},{k:"Depth",v:"14 m"},{k:"Area",v:"35,000 m²"},{k:"Berths",v:"2, ships up to 190 m"},{k:"Cargo",v:"Vegetable oils, cocoa butter, FAME"}],
+    equipment:[{label:"Tanks",count:120},{label:"Unloading arms",count:4}],
+    operators:["SAAR Depositi Portuali"], carbon:null, status:null },
+  { id:"cruise", mode:"maritime", name:"Cruise Terminals", subtitle:"Stazioni Marittime · Ponte dei Mille and Andrea Doria", icon:"i-cruise",
+    lat:44.4129599, lng:8.9183915, source:OP + "passengers/stazioni-marittime-crociere.html",
+    remark:"Berth, depth and area figures cover the cruise and ferry terminals together.",
+    specs:[{k:"Terminals",v:"2 cruise terminals"},{k:"Max depth",v:"11 m"},{k:"Berths",v:"12, shared with ferries"},{k:"Area",v:"288,488 m², shared"},{k:"To the rail station",v:"400 m (Piazza Principe)"}],
+    equipment:[], operators:["Stazioni Marittime"], carbon:null, status:null },
+  { id:"ferry", mode:"maritime", name:"Ferry Terminals", subtitle:"Stazioni Marittime · Calata Chiappella, Ponte Caracciolo and Colombo", icon:"i-ferry",
+    lat:44.4104799, lng:8.9088818, source:OP + "passengers/stazioni-marittime-traghetti.html",
+    remark:"Berth, depth and area figures cover the cruise and ferry terminals together.",
+    specs:[{k:"Terminals",v:"3 ferry terminals"},{k:"Max depth",v:"11 m"},{k:"Berths",v:"12, shared with cruise"},{k:"Destinations",v:"Sardinia, Sicily, Corsica, Spain, Malta, North Africa"}],
+    equipment:[], operators:["Stazioni Marittime","GNV – Grandi Navi Veloci"], carbon:null, status:null }
+];
+
+const SCENARIOS = [
+  { lens:"Capacity",   q:"…rail capacity doubles?",                    a:"With new lines across the Apennines, where does the bottleneck move: terminal, yard, slots or road?" },
+  { lens:"Redesign",   q:"…a new terminal operator arrives?",          a:"What changes in capacity, competition, coordination and flows?" },
+  { lens:"Governance", q:"…one actor has no incentive to share data?", a:"What becomes incomplete, and who carries the risk?" }
+];
+
+const SOURCES = {
+  intro: "Genoa is in development. The facts on this page come from public sources read on 15 December 2026 and still have to be validated by the Genoa community. “Pending” means no port-only figure has been confirmed: unknown is not zero.",
+  list: [
+    { label:"Ports of Genoa: 2025 traffic results", href:"https://www.portsofgenoa.com/it/magazine/news/tre-milioni-teu-2025-segna-nuovo-record-container-ports-of-genoa.html", note:"4 February 2026, in Italian" },
+    { label:"Ports of Genoa: freight operators", href:OP + "freight.html", note:"quays, depths, areas and equipment" },
+    { label:"Ports of Genoa: passenger port", href:POG + "port-activities/passenger-port.html" },
+    { label:"Ports of Genoa: technical-nautical services", href:POG + "port-activities/technical-nautical-services.html" },
+    { label:"Ports of Genoa: rail, road and air connections", href:POG + "intermodalism.html" },
+    { label:"OpenStreetMap", href:"https://www.openstreetmap.org/#map=13/44.41/8.86", note:"indicative marker positions" }
+  ]
+};
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../assets/js/ports.js"></script>
+<script src="../assets/js/pvw.js"></script>
+<script src="../assets/js/port.js"></script>
+</body>
+</html>
