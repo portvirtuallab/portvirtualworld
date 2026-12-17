@@ -14,7 +14,9 @@ By applying the same structure to different ports, Port Virtual World makes it p
 * Support education, professional training, research and international cooperation.
 
 🔗 **Live site:**
-https://portvirtuallab.github.io/portvirtualworld/
+https://pvw.one/
+
+(The old address https://portvirtuallab.github.io/portvirtualworld/ redirects there.)
 
 > Update this URL if the repository name, organisation or GitHub Pages configuration changes.
 
@@ -186,10 +188,10 @@ The website will normally be available at:
 https://<organisation>.github.io/<repository>/
 ```
 
-For this repository:
+For this repository, the custom domain `pvw.one` is set by the `CNAME` file in the root (DNS is managed in Squarespace):
 
 ```text
-https://portvirtuallab.github.io/portvirtualworld/
+https://pvw.one/
 ```
 
 ---
