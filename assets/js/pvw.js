@@ -85,13 +85,26 @@ document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="
 (function footer() {
   const el = document.createElement("footer");
   el.className = "ftr";
+  const ext = 'target="_blank" rel="noopener"';
   el.innerHTML = `<div class="wrap">
-    <div class="ftr-own">
-      <a href="https://www.escolaeuropea.eu" target="_blank" rel="noopener"><img src="${BASE}assets/img/escola-europea-logo-white.png" alt="Escola Europea – Intermodal Transport" width="150" height="125"></a>
-      <p><b>Port Virtual World is a PVL.ONE development.</b><br>The platform, its design, methodology and content belong to Escola Europea – Intermodal Transport.<br>© 2026 Escola Europea – Intermodal Transport. All rights reserved. Map data and other third-party material belong to their respective owners.</p>
+    <div class="ftr-top">
+      <a href="https://www.escolaeuropea.eu" ${ext}><img src="${BASE}assets/img/escola-europea-logo-white.png" alt="Escola Europea – Intermodal Transport" width="110" height="92"></a>
+      <address>Moll de Barcelona s/n · Jardins de l'Areté, 1<br>08039 Barcelona (Spain)<br><a href="tel:+34932986070">(+34) 93 298 6070</a> · <a href="mailto:info@escolaeuropea.eu">info@escolaeuropea.eu</a></address>
+      <nav class="ftr-social" aria-label="Escola Europea online"><a href="https://www.linkedin.com/school/escola-europea-intermodal-transport/" ${ext}>LinkedIn</a><a href="https://www.instagram.com/escolaeuropeaeu/" ${ext}>Instagram</a><a href="https://www.facebook.com/ESCOLAEUROPEA/" ${ext}>Facebook</a><a href="https://www.youtube.com/@EscolaEuropea" ${ext}>YouTube</a><a href="https://www.pvl.one/" ${ext}>pvl.one</a></nav>
     </div>
-    <span class="ftr-links"><a href="${BASE}corridor/index.html">Green corridor</a><a href="${BOOKLET}" download>Booklet (PDF)</a><a href="https://pvl.one" target="_blank" rel="noopener">pvl.one</a><a href="https://plika.org" target="_blank" rel="noopener">plika.org</a><a href="mailto:info@escolaeuropea.eu">info@escolaeuropea.eu</a></span>
-    <small>For education, training and research. Not an official operational, navigational, customs or commercial source.</small></div>`;
+    <div class="ftr-own">
+      <p><b>Port Virtual World is a PVL.ONE development.</b> The platform, its design, methodology and content belong to Escola Europea – Intermodal Transport.</p>
+      <nav class="ftr-links" aria-label="Port Virtual World"><a href="${BASE}corridor/index.html">Green corridor</a><a href="${BOOKLET}" download>Booklet (PDF)</a><a href="https://plika.org" ${ext}>plika.org</a></nav>
+    </div>
+    <ul class="ftr-acc" aria-label="Accreditations">
+      <li><img class="iso" src="${BASE}assets/img/iso-9001.jpg" alt="ISO 9001:2015 certification, certificate 2821/26" width="220" height="119" loading="lazy"><p>Certified under <b>UNE-EN ISO 9001:2015</b> for training activities in transport and logistics.</p></li>
+      <li><img src="${BASE}assets/img/pact-for-skills.png" alt="Pact for Skills Leader" width="300" height="125" loading="lazy"><p>Member of the <b>#PactForSkills</b>, the European Commission initiative for workers' skills in Europe.</p></li>
+      <li><a href="https://www.accio.gencat.cat/ca/accio/processos-acreditacio/agents-suport-internacionalitzacio/" ${ext}><img src="${BASE}assets/img/accio-agent.png" alt="ACCIÓ Agent de Suport a la Internacionalització" width="150" height="77" loading="lazy"></a><p>Accredited by ACCIÓ as an <b>Agent de Suport a la Internacionalització</b>.</p></li>
+    </ul>
+    <div class="ftr-bottom">
+      <span>© 2026 Escola Europea – Intermodal Transport. All rights reserved. Map data and other third-party material belong to their respective owners.<br>For education, training and research. Not an official operational, navigational, customs or commercial source.</span>
+      <span class="ftr-legal"><a href="https://escolaeuropea.eu/legal-notice/" ${ext}>Legal notice</a><a href="https://escolaeuropea.eu/privacy-policy/" ${ext}>Privacy policy</a></span>
+    </div></div>`;
   document.body.append(el);
 })();
 

@@ -4,10 +4,10 @@ const FAMILIES = [
   { icon: "i-container", color: "#00589C", name: "Port Terminals", desc: "Facilities where the vessel meets the shore: cargo handling, storage and intermodal connection." },
   { icon: "i-anchor", color: "#0092CF", name: "Services to Vessel", desc: "Nautical and operational assistance to the ship during its port call." },
   { icon: "i-truck", color: "#F3611B", name: "Transport Operators", desc: "Operators moving cargo to and from the port's hinterland." },
-  { icon: "i-briefcase", color: "#F5B321", ink: "#061E43", name: "Trade Operators", desc: "Cargo owners and commercial players that generate the flows." },
+  { icon: "i-briefcase", color: "#F5B321", ink: "#0B2D63", name: "Trade Operators", desc: "Cargo owners and commercial players that generate the flows." },
   { icon: "i-bank", color: "#C3202B", name: "Public Administrations", desc: "Authorities that regulate, inspect and govern port activity." },
   { icon: "i-chip", color: "#00783A", name: "Digital Services", desc: "Providers of the digital layer that connects the whole community." },
-  { icon: "i-gear", color: "#FFFFFF", ink: "#061E43", name: "Complementary Services", desc: "Support services that keep the port's daily operation running." }
+  { icon: "i-gear", color: "#FFFFFF", ink: "#0B2D63", name: "Complementary Services", desc: "Support services that keep the port's daily operation running." }
 ];
 
 /* Runs draw(dt, playing) each frame while the element is visible. */
