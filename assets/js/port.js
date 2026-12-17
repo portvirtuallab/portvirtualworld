@@ -22,18 +22,17 @@
   if (sources) nav.push(["sources","Sources"]);
 
   $("main").innerHTML = `
-  <header class="p-hero">
-    <div class="wrap">
-      <div class="p-intro">
+  <div class="wrap p-hero">
+    <div class="p-banner"><img src="./images/banner-${slug}.jpg" alt="Illustrated skyline of the Port of ${P.name}" width="1706" height="922"></div>
+    <div class="p-intro">
+      <div>
         <span class="badge ${P.status[1]}">${P.status[0]}</span>
-        <span class="p-eyebrow">${P.region}</span>
         <h1>${CONFIG.community.name}</h1>
         <p>${CONFIG.hero.sub}</p>
-        <a class="btn btn-yellow" href="../corridor/index.html?from=${slug}">Connect to another port ${ic("i-arrow")}</a>
       </div>
-      <figure class="p-photo"><img src="../${P.image}" alt="The Port of ${P.name}" style="object-position:${P.pos || "center"}"></figure>
+      <a class="btn btn-navy" href="../corridor/index.html?from=${slug}">Connect to another port ${ic("i-arrow")}</a>
     </div>
-  </header>
+  </div>
   <div class="statbar"><dl class="wrap">${CONFIG.community.stats.map(s =>
     `<div><dt>${s.lbl}</dt><dd class="${pending(s.val) ? "pend" : ""}">${s.val}</dd></div>`).join("")}</dl>
     ${CONFIG.community.note ? `<div class="wrap statnote"><p>${CONFIG.community.note}</p></div>` : ""}</div>
