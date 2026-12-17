@@ -159,7 +159,7 @@
     ["Status", p => `<span class="badge ${p.status[1]}">${p.status[0]}</span>`], ["Region", p => p.region],
     ["Containers (TEU)", p => `${p.stats[2][0]} <span class="na">(${p.stats[2][1].replace("TEU · ", "")})</span>`],
     ["Cargo (tonnes per year)", p => val(p.compare.tonnes)], ["Passengers per year", p => val(p.compare.pax)], ["Rail share", p => val(p.compare.rail)],
-    ["Terminals mapped", p => val(p.stats[1][0])], ["Members mapped", p => val(p.stats[0][0])]
+    ["Terminal operators", p => p.stats[1][1] === "Terminal operators" ? val(p.stats[1][0]) : `${p.stats[1][0]} <span class="na">(${p.stats[1][1].toLowerCase()})</span>`], ["Member companies", p => val(p.stats[0][0])]
   ];
   $("cmp").innerHTML = `<thead><tr><th scope="col">Indicator</th>${PORTS.map(p => `<th scope="col"><a href="${p.slug}/index.html">${p.name}</a></th>`).join("")}</tr></thead>
     <tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th>${PORTS.map(p => `<td>${r[1](p)}</td>`).join("")}</tr>`).join("")}</tbody>`;
