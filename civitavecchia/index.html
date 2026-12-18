@@ -40,9 +40,10 @@ const CONFIG = {
       { icon:"i-container", val:"Pending",   lbl:"Terminal operators count" },
       { icon:"i-box",       val:"8,125,234", lbl:"Tonnes / year (2025)" },
       { icon:"i-teu",       val:"114,662",   lbl:"TEU / year (2025)" },
-      { icon:"i-pax",       val:"5,105,809", lbl:"Passengers / year (2025)" },
+      { icon:"i-pax",       val:"5,105,809", lbl:"Passengers · cruise + ferry (2025)" },
       { icon:"i-percent",   val:"Pending",   lbl:"Rail share" }
-    ]
+    ],
+    note: "2025 figures from the AdSP del Mar Tirreno Centro Settentrionale, as reported by Shipping Italy (17 Feb 2026). Passengers: 3,556,559 cruise and about 1.55M ferry. No formal port-community association was found; the AdSP's consultative body is the Organismo di Partenariato della Risorsa Mare."
   },
   map: { center:[42.1013,11.7777], zoom:14 }
 };
@@ -103,16 +104,16 @@ const DIMENSIONS = [
 
 const MODES = [
   { id:"maritime", name:"Maritime / Port Terminals", icon:"i-ship", color:"#CBB18F",
-    present:true, company:"SDG Lines",
+    present:true, company:"SDG Lines (PVL simulated carrier) · real ferry lines: Grimaldi · GNV · Tirrenia/Moby",
     services:["Customs brokerage","Ship agency","Freight forwarding","Bunkering","Mooring","Pilotage","MARPOL","Cargo handling"] },
   { id:"air", name:"Air Cargo", icon:"i-plane", color:"#1E6BB8",
-    present:true, company:"SDG Airlines",
+    present:true, company:"SDG Airlines (PVL simulated carrier)",
     services:["Pharmaceuticals","Perishables / cold chain","E-commerce","High-value cargo"] },
   { id:"rail", name:"Rail", icon:"i-train", color:"#8F7350",
-    present:true, company:"SDG Railway",
+    present:true, company:"SDG Railway (PVL simulated operator)",
     services:["Steel / metals","Intermodal","Automotive","TEN-T Scan-Med corridor"] },
   { id:"road", name:"Road", icon:"i-truck", color:"#A8543A",
-    present:true, company:"Play Haulier",
+    present:true, company:"Play Haulier (PVL simulated haulier)",
     services:["Warehousing & distribution","Last-mile","Inland depots / dry ports","Cold chain"] }
 ];
 
@@ -214,8 +215,8 @@ const TERMINALS = [
       {icon:"i-truck",label:"Tractors with liftable fifth wheel",count:5},
       {icon:"i-box",label:"Reefer plugs",count:350}
     ],
-    specs:[{k:"Quay length",v:"367 m"},{k:"Depth",v:"13.5 m"},{k:"Area",v:"225,000 m²"},{k:"Operator",v:"RTC — Rome Terminal Container"}],
-    operators:["RTC — Rome Terminal Container"], carbon:null, status:null },
+    specs:[{k:"Quay length",v:"367 m"},{k:"Depth",v:"13.5 m"},{k:"Area",v:"225,000 m²"},{k:"Operator",v:"RTC — Roma Terminal Container (MSC / Marinvest group)"}],
+    operators:["RTC — Roma Terminal Container"], carbon:null, status:null },
 
   { id:"cruise", mode:"maritime", name:"Cruise Terminal", subtitle:"Amerigo Vespucci + Bramante · Banchine 10, 11, 12, 13, 25 · RCT", color:"#A8543A", icon:"i-cruise",
     lat:42.095925, lng:11.777375, equipment:[],
@@ -223,28 +224,41 @@ const TERMINALS = [
       {k:"Quay length",v:"≈ 2,000 m total mooring space"},
       {k:"Depth / draft",v:"7.70–13.5 m · max draft 13.5 m"},
       {k:"Concession area",v:"≈ 90,000 m²; brief also notes 117,000 m²"},
-      {k:"Passengers",v:"3,556,559 (2025) · max 40,000/day"}
+      {k:"Passengers",v:"3,556,559 (2025) · Bramante terminal opened Nov 2025 · Banchina 25 South in cruise use until end 2026"}
     ],
     operators:["RCT — Rome Cruise Terminal"], carbon:null, status:null },
 
-  { id:"reefer", mode:"maritime", name:"Reefer Terminal", subtitle:"Banchina 24/25 · CFFT", color:"#8F7350", icon:"i-drop",
+  { id:"reefer", mode:"maritime", name:"Reefer Terminal", subtitle:"Banchina 24 · CFFT", color:"#8F7350", icon:"i-drop",
     lat:42.102523, lng:11.776608,
-    equipment:[{icon:"i-crane",label:"Mobile harbour cranes · >120 t nominal",count:3}],
-    specs:[{k:"Quay length / berths",v:"Berth 24: 310 m · Berth 25: 730 m"},{k:"Depth / draft",v:"≈13.5 m"},{k:"Area",v:"10,000 m²"},{k:"Operator",v:"CFFT — Civitavecchia Fruit & Forest Terminal"}],
+    equipment:[{icon:"i-crane",label:"Konecranes Gottwald mobile harbour cranes · 125 t / 150 t",count:2}],
+    specs:[{k:"Quay / berths",v:"Public quay 24 · 2 berths"},{k:"Depth / draft",v:"Pending"},{k:"Area",v:"Pending (8,600 m² in 2007)"},{k:"Operator",v:"CFFT — Civitavecchia Fruit & Forest Terminal"}],
     operators:["CFFT — Civitavecchia Fruit & Forest Terminal"], carbon:null, status:null },
 
   { id:"ferry", mode:"maritime", name:"Ferry / Ro-Ro Terminal", subtitle:"Darsena Traghetti · Banchine 27–30 · Logiport S.p.A.", color:"#CBB18F", icon:"i-ferry",
     lat:42.112986, lng:11.768407,
-    equipment:[{icon:"i-crane",label:"Mobile harbour cranes · >120 t nominal",count:3}],
-    specs:[{k:"Quay length / berths",v:"240 m · four berths"},{k:"Depth / draft",v:"10.5 m"},{k:"Area",v:"68,134 m²"},{k:"Operator",v:"Logiport S.p.A."}],
-    operators:["Logiport S.p.A."], carbon:null, status:null },
+    equipment:[],
+    specs:[{k:"Quay length / berths",v:"242 m · four berths · ships up to 255 m"},{k:"Depth / draft",v:"10 m (15 m at quay 27)"},{k:"Area",v:"68,134 m²"},{k:"Operator",v:"Logiport S.p.A. (Grimaldi group) · concession 2024"}],
+    operators:["Logiport S.p.A. (Grimaldi group)","Grimaldi Lines","GNV","Tirrenia / Moby"], carbon:null, status:null },
 
   { id:"liquidbulk", mode:"maritime", name:"Food-Grade Liquid Bulk Terminal", subtitle:"Banchina 24 · Stock Sinergy Civiterminal", color:"#A8543A", icon:"i-oil",
-    lat:42.112986, lng:11.768407,
-    equipment:[{icon:"i-oil",label:"AISI 304 tanks · 700 t",count:9},{icon:"i-oil",label:"AISI 304 tanks · 800 t",count:10},{icon:"i-oil",label:"AISI 304 tanks · 70 t",count:6}],
-    specs:[{k:"Quay length",v:"310 m"},{k:"Depth / draft",v:"14 m"},{k:"Storage capacity",v:"14,750 t"},{k:"Area / surface",v:"Pending"}],
-    operators:["Stock Sinergy Civiterminal"], carbon:null, status:null }
+    lat:null, lng:null,
+    equipment:[{icon:"i-oil",label:"Vegetable-oil tanks · 750 t (opened 2022)",count:10}],
+    specs:[{k:"Quay",v:"Banchina 24"},{k:"Expansion",v:"4 × 1,500 t tanks planned (2024)"},{k:"Storage capacity",v:"Pending"},{k:"Area / surface",v:"Pending"}],
+    operators:["Stock Sinergy Civiterminal (Umbria Olii group)"], carbon:null, status:null }
 ];
+
+const SOURCES = {
+  intro: "Figures checked in December 2026. The 2025 totals are the port authority's figures as reported by the press; its own 2025 annual table is not online yet. Quay lengths not listed here are taken from the contributor brief and are pending validation. SDG Lines, SDG Airlines, SDG Railway and Play Haulier are simulated PVL companies.",
+  list: [
+    { href:"https://www.shippingitaly.it/2026/02/17/nei-porti-del-lazio-oltre-131-mln-di-tonnellate-e-35-mln-di-crocieristi-nel-2025/", label:"Shipping Italy · Lazio ports 2025 traffic", note:"tonnes, TEU, passengers" },
+    { href:"https://www.shippingitaly.it/2026/01/16/civitavecchia-celebra-il-nuovo-record-storico-nelle-crociere-con-oltre-35-mln-di-passeggeri/", label:"Shipping Italy · Civitavecchia cruise record 2025" },
+    { href:"https://www.shippingitaly.it/2025/11/29/a-civitavecchia-inaugurato-il-nuovo-terminal-crociere-bramante/", label:"Shipping Italy · Bramante cruise terminal (Nov 2025)" },
+    { href:"https://www.shippingitaly.it/2024/04/03/formalizzata-la-concessione-a-logiport-grimaldi-della-nuova-darsena-traghetti-di-civitavecchia/", label:"Shipping Italy · Logiport ferry terminal concession (2024)" },
+    { href:"https://www.khl.com/news/Konecranes-bears-fruit-in-Rome/1133722.article", label:"KHL · CFFT mobile harbour cranes" },
+    { href:"https://www.informare.it/news/gennews/2022/20221443-porto-Civitavecchia-inaugurati-10-silos-oli-vegetaliuk.asp", label:"Informare · Vegetable-oil tanks at quay 24 (2022)" },
+    { href:"https://www.pilotiportidiroma.it/en/", label:"Corporazione dei Piloti dei Porti di Roma" }
+  ]
+};
 </script>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

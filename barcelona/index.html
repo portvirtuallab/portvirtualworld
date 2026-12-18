@@ -26,23 +26,24 @@ const CONFIG = {
     title:  "The port, as a navigable virtual world",
     sub:    "Connecting operators, terminals and logistics in the Western Mediterranean",
     pills:  [
-      { icon:"i-users",     text:"31 Members"   },
-      { icon:"i-container", text:"10 Terminals" },
-      { icon:"i-box",       text:"70M T/year"   },
-      { icon:"i-teu",       text:"3.9M TEU"     }
+      { icon:"i-users",     text:"~500 Organisations" },
+      { icon:"i-container", text:"30+ Terminals" },
+      { icon:"i-box",       text:"69.5M T (2025)" },
+      { icon:"i-teu",       text:"3.7M TEU (2025)" }
     ]
   },
   community: {
     name:  "Barcelona Port Community",
     desc:  "Western Mediterranean · Catalonia / Aragón / South France",
     stats: [
-      { icon:"i-briefcase", val: "31",   lbl: "Member companies"  },
-      { icon:"i-container", val: "9",    lbl: "Terminal operators" },
-      { icon:"i-box",       val: "70M",  lbl: "Tonnes / year"      },
-      { icon:"i-teu",       val: "3.9M", lbl: "TEU / year"         },
-      { icon:"i-pax",       val: "5.4M", lbl: "Passengers"         },
-      { icon:"i-percent",   val: "12%",  lbl: "Rail share (containers)" }
-    ]
+      { icon:"i-briefcase", val: "~500", lbl: "Community organisations" },
+      { icon:"i-container", val: "30+",  lbl: "Specialised terminals" },
+      { icon:"i-box",       val: "69.5M", lbl: "Tonnes · 2025"      },
+      { icon:"i-teu",       val: "3.7M", lbl: "TEU · 2025"          },
+      { icon:"i-pax",       val: "5.8M", lbl: "Passengers · 2025"   },
+      { icon:"i-percent",   val: "10%",  lbl: "Rail share (containers) · 2024" }
+    ],
+    note: "Port de Barcelona, 2025 results and 2024 annual report. The Comunitat Portuària de Barcelona gathers about 500 administrations, entities and companies; PortIC is its port community system. The 30 specialised terminals (2024) are 4 container and multipurpose, 2 vehicle, 1 coffee and cocoa, 9 liquid bulk, 5 dry bulk, 3 ferry and 6 cruise."
   },
   map: { center: [41.344, 2.172], zoom: 14 }
 };
@@ -120,7 +121,7 @@ const MODES = [
     present:true, company:"Swissport · WFS · DHL · BCN El Prat",
     services:["Air freight forwarding","Customs brokerage","Cold chain","Warehousing","Last-mile","Express courier"] },
   { id:"rail", name:"Rail", icon:"i-train", color:"#0F3B7A",
-    present:true, company:"Renfe Mercancías · Adif · Captrain",
+    present:true, company:"Train Port Barcelona · Renfe Mercancías · Adif · Captrain",
     services:["Intermodal rail shuttle","Inland depots / dry ports","Block trains","Wagon maintenance","Last-mile rail"] },
   { id:"road", name:"Road", icon:"i-truck", color:"#E85A2B",
     present:true, company:"DB Schenker · Hinterland carriers",
@@ -130,14 +131,14 @@ const MODES = [
 /* Non-port nodes (rail / road) */
 const NODES = {
   rail: [
-    { id:"rail-morrot", name:"Morrot Rail Terminal", subtitle:"Adif · Port rail gateway", icon:"i-train", color:"#0F3B7A",
-      lat:41.349, lng:2.155, detail:{ specs:[{k:"Tracks",v:"8"},{k:"Train length",v:"750 m"},{k:"Annual",v:">200 trains/wk"},{k:"Connections",v:"Zaragoza · Madrid · FR"}], operators:["Renfe Mercancías","Captrain","Continental Rail"], equipment:[{icon:"i-crane",label:"Reach Stackers",count:6},{icon:"i-crane",label:"Gantry Cranes",count:3},{icon:"i-tracks",label:"Tracks",count:8}], carbon:{co2:"12,400 t/yr",fuel:"Diesel → Electric",ops:"Catenary 60%",ets:"Low"} } },
+    { id:"rail-morrot", name:"Morrot Rail Terminal", subtitle:"Train Port Barcelona (Port + Adif) · Port rail gateway", icon:"i-train", color:"#0F3B7A",
+      lat:41.349, lng:2.155, detail:{ specs:[{k:"Containers by rail (2024)",v:"219,039"},{k:"Train length",v:"750 m terminal in progress"},{k:"Rail share",v:"10% of containers (2024)"},{k:"Connections",v:"Zaragoza · Madrid · Bilbao · FR · IT"}], operators:["Renfe Mercancías","Captrain","Continental Rail"], equipment:[{icon:"i-crane",label:"Reach Stackers",count:6},{icon:"i-crane",label:"Gantry Cranes",count:3},{icon:"i-tracks",label:"Tracks",count:8}], carbon:{co2:"12,400 t/yr",fuel:"Diesel → Electric",ops:"Catenary 60%",ets:"Low"} } },
     { id:"rail-zal", name:"ZAL Dry Port Link", subtitle:"Inland intermodal", icon:"i-tracks", color:"#0F3B7A",
-      lat:41.330, lng:2.135, detail:{ specs:[{k:"Area",v:"45 ha"},{k:"Modal shift",v:"12% rail"},{k:"Storage",v:"Container yard"},{k:"Hinterland",v:"Catalonia · Aragón"}], operators:["CILSA","Adif","Renfe"], equipment:[{icon:"i-crane",label:"RTG Cranes",count:4},{icon:"i-crane",label:"Reach Stackers",count:5},{icon:"i-truck",label:"Tractors",count:20}], carbon:{co2:"8,900 t/yr",fuel:"HVO pilot",ops:"Partial",ets:"Low"} } }
+      lat:41.330, lng:2.135, detail:{ specs:[{k:"Area",v:"45 ha"},{k:"Modal shift",v:"10% rail (port-wide, 2024)"},{k:"Storage",v:"Container yard"},{k:"Hinterland",v:"Catalonia · Aragón"}], operators:["CILSA","Adif","Renfe"], equipment:[{icon:"i-crane",label:"RTG Cranes",count:4},{icon:"i-crane",label:"Reach Stackers",count:5},{icon:"i-truck",label:"Tractors",count:20}], carbon:{co2:"8,900 t/yr",fuel:"HVO pilot",ops:"Partial",ets:"Low"} } }
   ],
   road: [
     { id:"road-zal", name:"ZAL Logistics Hub", subtitle:"Road distribution platform", icon:"i-warehouse", color:"#E85A2B",
-      lat:41.328, lng:2.130, detail:{ specs:[{k:"Area",v:"208 ha"},{k:"Warehousing",v:"600,000 m²"},{k:"Companies",v:"100+"},{k:"Access",v:"A-2 · AP-7 · C-31"}], operators:["DB Schenker","DSV","XPO","Local hauliers"], equipment:[{icon:"i-gate",label:"Loading Docks",count:120},{icon:"i-truck",label:"Truck Bays",count:80},{icon:"i-gear",label:"Forklifts",count:60}], carbon:{co2:"21,000 t/yr",fuel:"Diesel + LNG",ops:"n/a",ets:"Medium"} } },
+      lat:41.328, lng:2.130, detail:{ specs:[{k:"Area",v:"~210 ha (ZAL Barcelona + ZAL Prat)"},{k:"Warehousing",v:"921,136 m² GLA"},{k:"Clients",v:"150+ · 9,000+ workers"},{k:"Access",v:"A-2 · AP-7 · C-31"}], operators:["DB Schenker","DSV","XPO","Local hauliers"], equipment:[{icon:"i-gate",label:"Loading Docks",count:120},{icon:"i-truck",label:"Truck Bays",count:80},{icon:"i-gear",label:"Forklifts",count:60}], carbon:{co2:"21,000 t/yr",fuel:"Diesel + LNG",ops:"n/a",ets:"Medium"} } },
     { id:"road-gate", name:"Port Gate Complex", subtitle:"Truck gate · OCR", icon:"i-gate", color:"#E85A2B",
       lat:41.345, lng:2.158, detail:{ specs:[{k:"Lanes",v:"24"},{k:"OCR",v:"Automated"},{k:"Avg dwell",v:"<25 min"},{k:"Daily trucks",v:"~9,000"}], operators:["Port de Barcelona","TCB","BEST"], equipment:[{icon:"i-gate",label:"Gate Lanes",count:24},{icon:"i-search",label:"OCR Portals",count:6},{icon:"i-building",label:"Booths",count:12}], carbon:{co2:"3,200 t/yr",fuel:"Grid power",ops:"Electric",ets:"Low"} } }
   ]
@@ -160,77 +161,90 @@ const NAUTIC_SERVICES = [
 ];
 
 const TERMINALS = [
-  { id:"container", mode:"maritime", name:"Container Terminal", subtitle:"TCB / TerCat", color:"#1E6BB8", icon:"i-container",
+  { id:"container", mode:"maritime", name:"Container Terminals", subtitle:"APM Terminals Barcelona · Hutchison Ports BEST", color:"#1E6BB8", icon:"i-container",
     lat:41.342, lng:2.171,
-    equipment:[{icon:"i-crane",label:"Ship-to-Shore Cranes",count:16},{icon:"i-crane",label:"RTG Cranes",count:42},{icon:"i-truck",label:"Yard Tractors",count:120}],
-    specs:[{k:"Quay length",v:"1,500 m"},{k:"Depth",v:"16.5 m"},{k:"Area",v:"120 ha"},{k:"Annual capacity",v:"3.9M TEU"}],
-    operators:["MSC","Maersk","CMA CGM","Hapag-Lloyd"],
+    equipment:[{icon:"i-crane",label:"Ship-to-Shore Cranes (port total, 2024)",count:28},{icon:"i-crane",label:"Automated Yard Cranes (BEST)",count:68}],
+    specs:[{k:"Quay length",v:">3,000 m combined (BEST ~1,500 m)"},{k:"Depth",v:"16.5 m (BEST)"},{k:"Area",v:">160 ha combined"},{k:"Annual capacity",v:">5M TEU combined"}],
+    operators:["APM Terminals Barcelona","Hutchison Ports BEST"],
     carbon:{co2:"48,000 t/yr",fuel:"VLSFO → Bio-LNG",ops:"Cold-ironing ready",ets:"High"},
     status:{vessels:4,gate:"Open",trains:3} },
-  { id:"multipurpose", mode:"maritime", name:"Multipurpose Terminal", subtitle:"Noatum / ICTSI", color:"#0F3B7A", icon:"i-anchor",
+  { id:"multipurpose", mode:"maritime", name:"Multipurpose Terminal", subtitle:"Terminal Bergé · Boluda (Príncep d'Espanya)", color:"#0F3B7A", icon:"i-anchor",
     lat:41.347, lng:2.165,
     equipment:[{icon:"i-crane",label:"Mobile Harbour Cranes",count:4},{icon:"i-crane",label:"Grab Cranes",count:2},{icon:"i-gear",label:"Forklifts",count:18}],
-    specs:[{k:"Quay length",v:"800 m"},{k:"Depth",v:"14 m"},{k:"Area",v:"45 ha"},{k:"Annual capacity",v:"800K T"}],
-    operators:["Noatum","ICTSI","Port de Barcelona"],
+    specs:[{k:"Quay length",v:"450 m (Terminal Bergé)"},{k:"Depth",v:"14 m"},{k:"Area",v:"8 ha"},{k:"Containers",v:">50K TEU"}],
+    operators:["Terminal Bergé","Boluda"],
     carbon:{co2:"14,500 t/yr",fuel:"Diesel",ops:"Planned",ets:"Medium"},
     status:{vessels:2,gate:"Open",trains:1} },
-  { id:"roro", mode:"maritime", name:"Ro-Ro Terminal", subtitle:"Grimaldi / UECC", color:"#1E6BB8", icon:"i-car",
+  { id:"roro", mode:"maritime", name:"Vehicle & Ro-Ro Terminals", subtitle:"Autoterminal · SETRAM · Bergé · Grimaldi", color:"#1E6BB8", icon:"i-car",
     lat:41.349, lng:2.162,
     equipment:[{icon:"i-ferry",label:"Ro-Ro Ramps",count:6},{icon:"i-truck",label:"Port Tractors",count:12},{icon:"i-gear",label:"Forklifts",count:8}],
-    specs:[{k:"Quay length",v:"600 m"},{k:"Depth",v:"12 m"},{k:"Storage",v:"15,000 vehicles"},{k:"Annual capacity",v:"300K vehicles"}],
-    operators:["Grimaldi","UECC","Wallenius Wilhelmsen"],
+    specs:[{k:"Mooring line",v:"1,321 m (port-wide)"},{k:"Draught",v:"12 m"},{k:"Storage",v:"58,300 vehicles"},{k:"New cars (2025)",v:"716,657"}],
+    operators:["Autoterminal","SETRAM","Terminal Bergé","Grimaldi Terminal Barcelona","NYK (new terminal awarded)"],
     carbon:{co2:"22,000 t/yr",fuel:"LNG dual-fuel",ops:"Cold-ironing ready",ets:"Medium"},
     status:{vessels:1,gate:"Open",trains:0} },
   { id:"gas", mode:"maritime", name:"LNG Terminal", subtitle:"Enagas", color:"#4DB8E8", icon:"i-fuel",
     lat:41.340, lng:2.168,
-    equipment:[{icon:"i-fuel",label:"Loading Arms",count:3},{icon:"i-oil",label:"Storage Tanks (GNL)",count:4},{icon:"i-gear",label:"Regasification Units",count:2}],
-    specs:[{k:"Quay length",v:"350 m"},{k:"Depth",v:"18 m"},{k:"Tank capacity",v:"4 × 150,000 m³"},{k:"Send-out",v:"1,800 Mm³ / year"}],
-    operators:["Enagas","Shell","TotalEnergies"],
+    equipment:[{icon:"i-oil",label:"Storage Tanks (LNG, after TK-1400 closure)",count:5}],
+    specs:[{k:"Tank capacity",v:"~680,000 m³ (760,000 m³ before TK-1400 closed, 2024)"},{k:"Send-out",v:"1.95M Nm³/h nominal"},{k:"Quay length",v:"Pending"},{k:"Depth",v:"Pending"}],
+    operators:["Enagás"],
     carbon:{co2:"9,800 t/yr",fuel:"Bio-LNG blend",ops:"n/a",ets:"Medium"},
     status:{vessels:1,gate:"Restricted",trains:0} },
-  { id:"cruise", mode:"maritime", name:"Cruise Terminal", subtitle:"Port de Barcelona", color:"#E85A2B", icon:"i-cruise",
+  { id:"cruise", mode:"maritime", name:"Cruise Terminals", subtitle:"Carnival · MSC · Royal Caribbean · Creuers del Port", color:"#E85A2B", icon:"i-cruise",
     lat:41.352, lng:2.175,
     equipment:[{icon:"i-ferry",label:"Gangways",count:8},{icon:"i-box",label:"Baggage Conveyors",count:12},{icon:"i-truck",label:"Passenger Buses",count:20}],
-    specs:[{k:"Quay length",v:"2,100 m"},{k:"Depth",v:"12 m"},{k:"Terminals",v:"7 buildings"},{k:"Annual capacity",v:"3.6M pax"}],
-    operators:["Carnival","MSC Cruises","Royal Caribbean","Norwegian"],
+    specs:[{k:"Terminals",v:"6 (2024) · to be 5 under the 2025 port–city agreement"},{k:"Cruise pax (2024)",v:"3,655,981"},{k:"New",v:"Terminal H (MSC, 2025) · Terminal G (RCL, 2027)"},{k:"Quay length",v:"Pending"}],
+    operators:["Carnival","MSC Cruises","Royal Caribbean","Creuers del Port"],
     carbon:{co2:"31,000 t/yr",fuel:"Shore power roll-out",ops:"OPS 2025",ets:"High"},
     status:{vessels:3,gate:"Open",trains:0} },
-  { id:"liquid", mode:"maritime", name:"Liquid Bulk Terminal", subtitle:"DECAL / CLH", color:"#0F3B7A", icon:"i-oil",
+  { id:"liquid", mode:"maritime", name:"Liquid Bulk Terminals", subtitle:"Exolum · Decal · Tepsa · Vopak Terquimsa", color:"#0F3B7A", icon:"i-oil",
     lat:41.337, lng:2.165,
     equipment:[{icon:"i-fuel",label:"Loading Arms",count:6},{icon:"i-oil",label:"Storage Tanks",count:24},{icon:"i-tracks",label:"Pipeline (km)",count:18}],
-    specs:[{k:"Quay length",v:"700 m"},{k:"Depth",v:"17 m"},{k:"Tank capacity",v:"1.2M m³"},{k:"Products",v:"Fuels, Chemicals"}],
-    operators:["CLH","DECAL","Repsol","BP"],
+    specs:[{k:"Terminals",v:"9"},{k:"Volume (2025)",v:"16.6 Mt (record)"},{k:"Volume (2024)",v:"13.69 Mt"},{k:"Products",v:"Fuels, chemicals, LNG"}],
+    operators:["Exolum (ex-CLH)","Decal","Tepsa","Vopak Terquimsa","Meroil","Tradebe"],
     carbon:{co2:"18,700 t/yr",fuel:"Diesel",ops:"Planned",ets:"High"},
     status:{vessels:2,gate:"Restricted",trains:1} },
-  { id:"drybulk", mode:"maritime", name:"Dry Bulk Terminal", subtitle:"CVC / Cargill", color:"#1E6BB8", icon:"i-gear",
+  { id:"drybulk", mode:"maritime", name:"Dry Bulk Terminals", subtitle:"Bunge · Cargill · Ergransa · Cemex", color:"#1E6BB8", icon:"i-gear",
     lat:41.335, lng:2.162,
     equipment:[{icon:"i-crane",label:"Grab Cranes",count:4},{icon:"i-tracks",label:"Conveyors (km)",count:3},{icon:"i-oil",label:"Silos",count:12}],
-    specs:[{k:"Quay length",v:"450 m"},{k:"Depth",v:"13 m"},{k:"Storage",v:"200,000 T"},{k:"Products",v:"Grain, Cement, Coal"}],
-    operators:["CVC","Cargill","Bunge"],
+    specs:[{k:"Terminals",v:"5"},{k:"Volume (2025)",v:"4.1 Mt"},{k:"Volume (2024)",v:"4.8 Mt"},{k:"Products",v:"Grain, cement, other dry bulk"}],
+    operators:["Bunge","Cargill","Ergransa","Cemex","Portcemen"],
     carbon:{co2:"16,200 t/yr",fuel:"Diesel",ops:"n/a",ets:"Medium"},
     status:{vessels:1,gate:"Open",trains:2} },
   { id:"fishing", mode:"maritime", name:"Fishing Port", subtitle:"Confraria de Pescadors", color:"#4DB8E8", icon:"i-fish",
     lat:41.358, lng:2.178,
     equipment:[{icon:"i-drop",label:"Ice Machines",count:3},{icon:"i-crane",label:"Unloading Cranes",count:2},{icon:"i-clipboard",label:"Auction Lanes",count:8}],
-    specs:[{k:"Moorings",v:"200 berths"},{k:"Fish market",v:"2,400 m²"},{k:"Cold storage",v:"800 T"},{k:"Fleet",v:"~180 vessels"}],
-    operators:["Confraria de Pescadors","Mercabarna"],
+    specs:[{k:"Fleet",v:"~20–30 vessels"},{k:"Confraria members",v:"~200"},{k:"Fish market",v:"Pending"},{k:"Cold storage",v:"Pending"}],
+    operators:["Confraria de Pescadors de Barcelona"],
     carbon:{co2:"2,100 t/yr",fuel:"Marine diesel",ops:"n/a",ets:"Low"},
     status:{vessels:12,gate:"Open",trains:0} },
-  { id:"ferry", mode:"maritime", name:"Ferry Terminal", subtitle:"Trasmediterranea / Baleària", color:"#0F3B7A", icon:"i-ferry",
+  { id:"ferry", mode:"maritime", name:"Ferry Terminals", subtitle:"Trasmed GLE · Baleària · Grimaldi · GNV", color:"#0F3B7A", icon:"i-ferry",
     lat:41.355, lng:2.175,
     equipment:[{icon:"i-ferry",label:"Ro-Pax Ramps",count:4},{icon:"i-truck",label:"Passenger Buses",count:10},{icon:"i-box",label:"Trolleys",count:50}],
-    specs:[{k:"Quay length",v:"900 m"},{k:"Depth",v:"10 m"},{k:"Routes",v:"Mallorca, Ibiza, Menorca"},{k:"Annual pax",v:"1.7M"}],
-    operators:["Trasmediterranea","Baleària","Grimaldi"],
+    specs:[{k:"Terminals",v:"3"},{k:"Routes",v:"Balearics · Italy · Morocco · Algeria"},{k:"Ferry pax (2025)",v:"1.8M"},{k:"Ferry pax (2024)",v:"1,739,467"}],
+    operators:["Trasmed GLE","Baleària","Grimaldi","GNV","Algérie Ferries"],
     carbon:{co2:"26,500 t/yr",fuel:"MGO → LNG",ops:"OPS ready",ets:"High"},
     status:{vessels:2,gate:"Open",trains:0} },
   { id:"airport", mode:"air", name:"Air Cargo Terminal", subtitle:"BCN El Prat · Cargo", color:"#4DB8E8", icon:"i-plane",
     lat:41.297, lng:2.083,
     equipment:[{icon:"i-plane",label:"Cargo Aircraft Stands",count:8},{icon:"i-gear",label:"Forklifts / ULD Loaders",count:24},{icon:"i-drop",label:"Cold Chain Chambers",count:6}],
-    specs:[{k:"Warehouse area",v:"38,000 m²"},{k:"Runways",v:"3"},{k:"Cold storage",v:"1,500 m²"},{k:"Annual capacity",v:"165K T cargo"}],
+    specs:[{k:"Warehouse area",v:"38,000 m²"},{k:"Runways",v:"3"},{k:"Cold storage",v:"1,500 m²"},{k:"Cargo (2025)",v:"200,741 t (record, +10.5%)"}],
     operators:["Swissport","WFS","Iberia Airport Services","DHL"],
     carbon:{co2:"29,300 t/yr",fuel:"SAF pilot",ops:"Ground power",ets:"High"},
     status:{vessels:0,gate:"Open",trains:0} }
 ];
+
+const SOURCES = {
+  intro: "Traffic and terminal figures checked in December 2026 against the sources below. Equipment counts, carbon values and the operational snapshot are learning data, not measured values. Anything marked Pending has no confirmed source yet.",
+  list: [
+    { href:"https://www.portdebarcelona.cat/en/media/8749/download", label:"Port de Barcelona · 2025 results (3 Feb 2026)", note:"tonnes, TEU, passengers, vehicles, bulk" },
+    { href:"https://www.portdebarcelona.cat/memoria2024/pdf/cat-memoria-anual-2024-port-de-barcelona.pdf", label:"Port de Barcelona · Memòria Anual 2024", note:"port community, terminals, rail share" },
+    { href:"https://www.portdebarcelona.cat/en/business-and-services/traffic-and-goods/containers/terminals-and-depots", label:"Port de Barcelona · Container terminals" },
+    { href:"https://www.portdebarcelona.cat/en/business-and-services/traffic-and-goods/automobiles/terminals-car-traffic", label:"Port de Barcelona · Vehicle terminals" },
+    { href:"https://www.boe.es/boe/dias/2025/05/03/pdfs/BOE-A-2025-8824.pdf", label:"BOE · Closure of LNG tank TK-1400 (2025)" },
+    { href:"https://www.aena.es/doc/detalleprensa/260113-bcn-estadisticas-2025.pdf", label:"Aena · Barcelona-El Prat 2025 statistics", note:"air cargo" },
+    { href:"https://www.zalport.com/", label:"ZAL Port" }
+  ]
+};
 
 /* Scenario questions from the website mockup */
 const SCENARIOS = [

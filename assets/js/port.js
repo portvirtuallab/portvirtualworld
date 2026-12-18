@@ -150,7 +150,7 @@
     dlg.innerHTML = `<div class="d-top">${ic(t.icon)}<div><h2 id="d-name">${t.name}</h2><p>${t.subtitle}</p></div><button class="d-close" type="button" aria-label="Close">✕</button></div>
     <div class="d-body">
       ${t.specs && t.specs.length ? `<section><h3>Specifications</h3>${rows(t.specs.map(s => [s.k, s.v]))}</section>` : ""}
-      ${t.equipment && t.equipment.length ? `<section><h3>Equipment</h3>${rows(t.equipment.map(e => [e.label, e.count]))}</section>` : ""}
+      ${t.equipment && t.equipment.length ? `<section><h3>Equipment${t.source ? "" : ' <span class="badge info">Indicative</span>'}</h3>${rows(t.equipment.map(e => [e.label, e.count]))}</section>` : ""}
       ${c ? `<section><h3>Carbon footprint <span class="badge info">Learning data</span></h3>${rows([["Annual CO₂", c.co2], ["Fuel path", c.fuel], ["Shore power (OPS)", c.ops], ["EU ETS exposure", c.ets]])}</section>` : ""}
       ${t.status ? `<section><h3>Operational snapshot <span class="badge info">Example, not live</span></h3>${rows([["Vessels", t.status.vessels], ["Gate", t.status.gate], ["Trains", t.status.trains]])}</section>` : ""}
       ${t.operators && t.operators.length ? `<section><h3>Operators</h3><div class="ops">${t.operators.map(o => `<span>${o}</span>`).join("")}</div></section>` : ""}

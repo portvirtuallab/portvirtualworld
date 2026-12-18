@@ -26,7 +26,7 @@ const CONFIG = {
     title:  "Europe's gateway on the North Sea delta",
     sub:    "From Maasvlakte to the Rhine — the largest seaport in Europe, moving cargo for a hinterland of over 500 million consumers.",
     pills:  [
-      { icon:"i-container", text:"8 Terminals"      },
+      { icon:"i-container", text:"8 Terminal types" },
       { icon:"i-box",       text:"428.4M T/year"    },
       { icon:"i-teu",       text:"14.2M TEU"        },
       { icon:"i-map",       text:"12,500 ha"        }
@@ -36,13 +36,14 @@ const CONFIG = {
     name:  "Rotterdam Port Community",
     desc:  "North Sea delta · South Holland, Netherlands · Havenbedrijf Rotterdam (Port of Rotterdam Authority)",
     stats: [
-      { icon:"i-briefcase", val: "Pending", lbl: "Member companies"  },
-      { icon:"i-container", val: "8",       lbl: "Terminal operators" },
+      { icon:"i-briefcase", val: "700+",    lbl: "Member companies (Deltalinqs)" },
+      { icon:"i-container", val: "8",       lbl: "Terminal types mapped" },
       { icon:"i-box",       val: "428.4M",  lbl: "Tonnes / year (2025)" },
       { icon:"i-teu",       val: "14.2M",   lbl: "TEU / year (2025)"   },
-      { icon:"i-pax",       val: "Pending", lbl: "Passengers (cargo-led port, no cruise/ferry hub)" },
-      { icon:"i-percent",   val: "~10%",    lbl: "Rail share (container hinterland, 2023)" }
-    ]
+      { icon:"i-pax",       val: "~500K",   lbl: "Cruise passengers (2025)" },
+      { icon:"i-percent",   val: "~11%",    lbl: "Rail share (containers, 2022)" }
+    ],
+    note: "Deltalinqs, the port business association, represents over 700 companies from 14 sectors. Portbase, the port community system, served 7,200 organisations and 34,000 users in 2025. Cruise: 121 seagoing calls at Wilhelminakade in 2025. Ferry passengers (Stena Line, P&O) are pending. Rail share is a 2022 estimate (BALM via UIRR)."
   },
   map: { center: [51.925, 4.20], zoom: 11 }
 };
@@ -123,10 +124,10 @@ const MODES = [
     services:["To be added"] },
   { id:"rail", name:"Rail", icon:"i-train", color:"#14494F",
     present:true, company:"Kijfhoek Marshalling Yard · ProRail · Betuweroute (dedicated freight line to Germany)",
-    services:["Intermodal block trains","Betuweroute — Rhine-Alpine corridor to Germany","Europe's largest automated hump yard (Kijfhoek)"] },
+    services:["Intermodal block trains","Betuweroute — Rhine-Alpine corridor to Germany","Automated hump yard (Kijfhoek)"] },
   { id:"road", name:"Road", icon:"i-truck", color:"#D98E2B",
     present:true, company:"Extensive A15 / A4 hinterland corridor",
-    services:["Drayage / haulage","Distripark warehousing","Empty container depots (22 depots · 120 ha)","Customs brokerage"] }
+    services:["Drayage / haulage","Distripark warehousing","Empty container depots (20+ depots · 120+ ha)","Customs brokerage"] }
 ];
 
 /* Non-port nodes (rail / road) — real, well-known Rotterdam hinterland
@@ -135,18 +136,18 @@ const MODES = [
 const NODES = {
   rail: [
     { id:"rail-kijfhoek", name:"Kijfhoek Marshalling Yard", subtitle:"ProRail · Betuweroute freight corridor", icon:"i-tracks", color:"#14494F",
-      lat:51.816, lng:4.556, detail:{ specs:[{k:"Role",v:"Europe's largest automated hump / shunting yard"},{k:"Corridor",v:"Betuweroute — dedicated freight rail to the German border"},{k:"Connects to",v:"Rhine-Alpine TEN-T corridor"}], operators:["ProRail","Rotterdam Rail Feeding"], equipment:[], carbon:{co2:"Pending",fuel:"Electrified line",ops:"n/a",ets:"n/a"} } }
+      lat:51.816, lng:4.556, detail:{ specs:[{k:"Role",v:"Automated hump / shunting yard"},{k:"Corridor",v:"Betuweroute — dedicated freight rail to the German border"},{k:"Connects to",v:"Rhine-Alpine TEN-T corridor"}], operators:["ProRail","Rotterdam Rail Feeding"], equipment:[], carbon:{co2:"Pending",fuel:"Electrified line",ops:"n/a",ets:"n/a"} } }
   ],
   road: [
     { id:"road-maasvlakte-distripark", name:"Maasvlakte Distripark", subtitle:"Logistics & distribution zone", icon:"i-warehouse", color:"#D98E2B",
-      lat:51.955, lng:4.035, detail:{ specs:[{k:"Access",v:"A15 motorway"},{k:"Container depots",v:"22 depots · 120 ha (port-wide)"},{k:"Role",v:"Warehousing, distribution, empty-container logistics"}], operators:["Multiple logistics operators"], equipment:[], carbon:{co2:"Pending",fuel:"n/a",ops:"n/a",ets:"n/a"} } }
+      lat:51.955, lng:4.035, detail:{ specs:[{k:"Access",v:"A15 motorway"},{k:"Container depots",v:"20+ depots · 120+ ha (port-wide)"},{k:"Role",v:"Warehousing, distribution, empty-container logistics"}], operators:["Multiple logistics operators"], equipment:[], carbon:{co2:"Pending",fuel:"n/a",ops:"n/a",ets:"n/a"} } }
   ]
 };
 
 /* ── NAUTICAL & PORT SERVICES ──────────────────────────── */
 const NAUTIC_SERVICES = [
   { name:"Pilotage",       icon:"i-compass",   color:"#1F6F78", sub:"Loodswezen Rotterdam-Rijnmond" },
-  { name:"Towage / Tugs",  icon:"i-tug",       color:"#D98E2B", sub:"Kotug · Boluda · Smit" },
+  { name:"Towage / Tugs",  icon:"i-tug",       color:"#D98E2B", sub:"Boluda Towage (ex-Kotug Smit, 2019)" },
   { name:"Mooring",        icon:"i-rope",      color:"#14494F", sub:"Mooring services (Rijnmond)" },
   { name:"Bunkering",      icon:"i-fuel",      color:"#D98E2B", sub:"Europe's largest bunkering hub" },
   { name:"Cargo Handling", icon:"i-crane",     color:"#1E6BB8", sub:"ECT · APMT · RWG stevedoring" },
@@ -160,19 +161,19 @@ const NAUTIC_SERVICES = [
 ];
 
 const TERMINALS = [
-  { id:"container", mode:"maritime", name:"Container Terminal", subtitle:"Maasvlakte II · APM Terminals / RWG / ECT", color:"#1F6F78", icon:"i-container",
+  { id:"container", mode:"maritime", name:"Container Terminal", subtitle:"Maasvlakte I & II · APM Terminals / RWG / ECT / Hutchison Ports Delta II", color:"#1F6F78", icon:"i-container",
     lat:51.9611, lng:4.0398,
-    equipment:[{icon:"i-container",label:"Container Depots",count:22}],
-    specs:[{k:"Throughput (2025)",v:"14.2M TEU (+3.1%)"},{k:"Area",v:"~2,000 ha (Maasvlakte II)"},{k:"Automation",v:"Fully automated (RWG, APMT)"},{k:"Depots",v:"22 depots · 120 ha storage"}],
-    operators:["APM Terminals","Rotterdam World Gateway (RWG)","ECT (Hutchison Ports) — Delta & Euromax"],
+    equipment:[],
+    specs:[{k:"Throughput (2025)",v:"14.2M TEU (+3.1%)"},{k:"Area",v:"~2,000 ha (Maasvlakte II, gross)"},{k:"Automation",v:"Fully automated (RWG, APMT MVII)"},{k:"Depots",v:"20+ depots · 120+ ha storage"}],
+    operators:["APM Terminals Maasvlakte II (Hapag-Lloyd taking 25%)","Rotterdam World Gateway (RWG)","ECT (Hutchison Ports) — Delta (MV I) & Euromax","Hutchison Ports Delta II"],
     carbon:{co2:"Pending (Havenbedrijf sustainability report)",fuel:"Shore power rollout",ops:"Electrification pilots",ets:"EU ETS maritime phase-in 2024–26"},
     status:{vessels:2,gate:"Open",trains:1} },
   { id:"lng", mode:"maritime", name:"LNG Terminal", subtitle:"Gate terminal (Gasunie / Vopak)", color:"#14494F", icon:"i-fuel",
     lat:51.965, lng:4.020,
-    equipment:[{icon:"i-oil",label:"Storage Tanks (180,000 m³)",count:3},{icon:"i-gate",label:"Jetties",count:3}],
-    specs:[{k:"Throughput capacity",v:"12 bcm/yr (expandable to 20 bcm)"},{k:"Area",v:"35 ha"},{k:"Depth",v:"14 m"},{k:"Operating since",v:"2011"}],
+    equipment:[{icon:"i-oil",label:"Storage Tanks (180,000 m³)",count:4},{icon:"i-gate",label:"Jetties (2 large + 1 small-scale)",count:3}],
+    specs:[{k:"Throughput capacity",v:"20 bcm/yr (since 4th tank, Oct 2026)"},{k:"Area",v:"Pending"},{k:"Depth",v:"Pending"},{k:"Operating since",v:"2011"}],
     operators:["Gate terminal B.V. (Gasunie 50% / Vopak 50%)"],
-    carbon:{co2:"Pending",fuel:"LNG + bio-LNG (since 2024)",ops:"4th tank under construction (2026)",ets:"EU ETS exposure — high"},
+    carbon:{co2:"Pending",fuel:"LNG + bio-LNG (since 2024)",ops:"4th tank in service 1 Oct 2026 · 4th jetty under construction",ets:"EU ETS exposure — high"},
     status:{vessels:0,gate:"Restricted",trains:0} },
   { id:"liquidbulk", mode:"maritime", name:"Liquid Bulk / Tank Storage", subtitle:"Vopak (Europoort / Botlek)", color:"#D98E2B", icon:"i-oil",
     lat:51.947, lng:4.108,
@@ -191,15 +192,15 @@ const TERMINALS = [
   { id:"refining", mode:"maritime", name:"Refining & Petrochemical Cluster", subtitle:"Shell Pernis · BP Rotterdam", color:"#D98E2B", icon:"i-drop",
     lat:51.883, lng:4.387,
     equipment:[],
-    specs:[{k:"Shell Pernis",v:"Europe's largest refinery — ~404,000 bbl/day capacity"},{k:"Founded",v:"1902 — Shell's oldest refinery"},{k:"Cluster role",v:"Anchors Rotterdam's petrochemical / energy transition hub"},{k:"CO₂ infra",v:"Porthos CO₂ storage project (under construction)"}],
+    specs:[{k:"Shell Pernis",v:"Europe's largest refinery — ~404,000 bbl/day capacity"},{k:"History",v:"Shell refining in Rotterdam since 1902; Pernis site since 1936"},{k:"Cluster role",v:"Anchors Rotterdam's petrochemical / energy transition hub"},{k:"CO₂ infra",v:"Porthos CO₂ storage project (under construction)"}],
     operators:["Shell","BP"],
     carbon:{co2:"Pending (site-level)",fuel:"Oil → lower-carbon feedstocks (transition)",ops:"Porthos CCS project",ets:"EU ETS — high exposure"},
     status:{vessels:0,gate:"Restricted",trains:0} },
-  { id:"roro-ferry", mode:"maritime", name:"Ro-Ro / Ferry Terminal", subtitle:"Hoek van Holland · Stena Line", color:"#1F6F78", icon:"i-ferry",
+  { id:"roro-ferry", mode:"maritime", name:"Ro-Ro / Ferry Terminals", subtitle:"Hoek van Holland (Stena Line) · Europoort (P&O)", color:"#1F6F78", icon:"i-ferry",
     lat:51.977, lng:4.121,
     equipment:[],
-    specs:[{k:"Route",v:"Hoek van Holland ↔ Harwich (UK)"},{k:"Operator",v:"Stena Line"},{k:"Cargo",v:"Ro-Pax — passengers, freight, vehicles"},{k:"Vehicle handling",v:"Broekman Distriport (nearby)"}],
-    operators:["Stena Line","Broekman Logistics"],
+    specs:[{k:"Routes",v:"Hoek van Holland ↔ Harwich · Europoort ↔ Hull"},{k:"Operators",v:"Stena Line · P&O Ferries"},{k:"Cargo",v:"Ro-Pax — passengers, freight, vehicles"},{k:"Ferry passengers",v:"Pending"}],
+    operators:["Stena Line","P&O Ferries","Broekman Logistics"],
     carbon:{co2:"Pending",fuel:"n/a",ops:"n/a",ets:"EU ETS maritime phase-in"},
     status:{vessels:1,gate:"Open",trains:0} },
   { id:"multipurpose", mode:"maritime", name:"Multipurpose / Breakbulk Terminal", subtitle:"Steinweg Handelsveem", color:"#14494F", icon:"i-anchor",
@@ -212,11 +213,25 @@ const TERMINALS = [
   { id:"cruise", mode:"maritime", name:"Cruise Terminal", subtitle:"Wilhelminakade · Cruise Port Rotterdam", color:"#D98E2B", icon:"i-cruise",
     lat:51.905, lng:4.487,
     equipment:[],
-    specs:[{k:"Location",v:"Wilhelminakade, city centre"},{k:"History",v:"Former Holland America Line headquarters"},{k:"Scale",v:"Small — city/river cruise, not a mass cruise hub"},{k:"Calls/year",v:"Pending — verify with Cruise Port Rotterdam"}],
+    specs:[{k:"Location",v:"Wilhelminakade, city centre"},{k:"History",v:"Former Holland America Line headquarters"},{k:"Passengers (2025)",v:"~500,000 (2024: ~525,000)"},{k:"Seagoing calls (2025)",v:"121 (2024: 131)"}],
     operators:["Cruise Port Rotterdam"],
     carbon:{co2:"Pending",fuel:"n/a",ops:"Shore power (city berth)",ets:"n/a"},
     status:{vessels:0,gate:"Open",trains:0} }
 ];
+
+const SOURCES = {
+  intro: "Figures checked in December 2026 against the sources below. Carbon values and the operational snapshot are learning data, not measured values. Anything marked Pending has no confirmed source yet.",
+  list: [
+    { href:"https://www.portofrotterdam.com/en/news-and-press-releases/between-growth-and-pressure-rotterdams-2025-container-year-under-review", label:"Port of Rotterdam · 2025 container year", note:"throughput, TEU" },
+    { href:"https://www.portofrotterdam.com/sites/default/files/2022-06/facts-and-figures-port-of-rotterdam.pdf", label:"Port of Rotterdam · Facts and figures", note:"port area" },
+    { href:"https://www.deltalinqs.nl/paginas/openbaar/over-deltalinqs/about-deltalinqs", label:"Deltalinqs · About", note:"700+ member companies" },
+    { href:"https://www.portbase.com/en/annual-reports/annual-report-2025/", label:"Portbase · Annual report 2025", note:"port community system" },
+    { href:"https://www.uirr.com/web-news/german-rail-development-indicates-shifts-north-sea-ports-modal-split", label:"UIRR · North Sea ports modal split", note:"rail share 2022 (BALM)" },
+    { href:"https://www.vopak.com/terminals/gate-terminal-lng-rotterdam", label:"Vopak · Gate terminal LNG" },
+    { href:"https://www.boluda.eu/news/boluda-towage-successfully-closes-acquisition-kotug-smit", label:"Boluda · Acquisition of Kotug Smit Towage" },
+    { href:"https://www.cruiseeurope.com/news/news-ce-press-1777371403/", label:"Cruise Europe · Rotterdam 2025 cruise season" }
+  ]
+};
 </script>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

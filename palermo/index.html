@@ -26,23 +26,24 @@ const CONFIG = {
     title:  "The port, as a navigable virtual world",
     sub:    "Gateway of Western Sicily · Central Mediterranean crossroads linking Italy, North Africa and Europe",
     pills:  [
-      { icon:"i-users",     text:"~20 Members"  },
-      { icon:"i-container", text:"6 Terminals"  },
-      { icon:"i-box",       text:"6.2M T/year"  },
-      { icon:"i-teu",       text:"~80K TEU"     }
+      { icon:"i-users",     text:"Members pending" },
+      { icon:"i-container", text:"7 Terminals mapped" },
+      { icon:"i-box",       text:"7.95M T (2025)" },
+      { icon:"i-teu",       text:"6,741 TEU (2025)" }
     ]
   },
   community: {
     name:  "Palermo Port Community",
     desc:  "Western Sicily · Central Mediterranean · AdSP Mare di Sicilia Occidentale (Palermo · Termini Imerese · Trapani · Porto Empedocle)",
     stats: [
-      { icon:"i-briefcase", val: "~20",  lbl: "Member companies"  },
-      { icon:"i-container", val: "6",    lbl: "Terminal operators" },
-      { icon:"i-box",       val: "6.2M", lbl: "Tonnes / year"      },
-      { icon:"i-teu",       val: "~80K", lbl: "TEU / year"         },
-      { icon:"i-pax",       val: "5.8M", lbl: "Passengers"         },
-      { icon:"i-percent",   val: "<5%",  lbl: "Rail share"         }
-    ]
+      { icon:"i-briefcase", val: "Pending",   lbl: "Member companies"  },
+      { icon:"i-container", val: "7",         lbl: "Terminals mapped"  },
+      { icon:"i-box",       val: "7.95M",     lbl: "Tonnes · 2025"     },
+      { icon:"i-teu",       val: "6,741",     lbl: "TEU · 2025"        },
+      { icon:"i-pax",       val: "2.65M",     lbl: "Passengers · 2025" },
+      { icon:"i-percent",   val: "Pending",   lbl: "Rail share"        }
+    ],
+    note: "Port of Palermo only, 2025 (AdSP Mare di Sicilia Occidentale). Passengers: 1.51M ferry, 0.14M local (Ustica) and 0.996M cruise. Ro-Ro carries about 92% of the tonnage. Container traffic is moving to the new Termini Imerese terminal (June 2025). There is no formal port-community association; the AdSP's consultative body is the Organismo di Partenariato della Risorsa Mare."
   },
   map: { center: [38.1220, 13.3580], zoom: 14 }
 };
@@ -113,27 +114,27 @@ const DIMENSIONS = [
 /* ── MODES — services grouped by transport mode ──────────── */
 const MODES = [
   { id:"maritime", name:"Maritime / Port Terminals", icon:"i-ship", color:"#C9973B",
-    present:true, company:"Grimaldi Lines · GNV · Tirrenia · Liberty Lines · Fincantieri",
+    present:true, company:"Grimaldi Lines · GNV · Tirrenia · Siremar · Liberty Lines · Fincantieri",
     services:["Customs brokerage","Ship agency","Freight forwarding","Bunkering","Mooring","Pilotage","Towage","MARPOL","Container repair","Ship chandler","Surveying","NVOCC"] },
   { id:"air", name:"Air Cargo", icon:"i-plane", color:"#1E6BB8",
     present:true, company:"GESAP S.p.A. · GH Palermo · Swissport · DHL",
     services:["Air freight forwarding","Ground handling","Cold chain","Customs brokerage","Last-mile"] },
   { id:"rail", name:"Rail", icon:"i-train", color:"#8C6A2A",
     present:true, company:"RFI · FS Italiane · Trenitalia Cargo — limited connectivity",
-    services:["Freight rail (limited share)","€5B PNRR Palermo–Catania upgrade","Agri-bulk to Eastern Sicily"] },
+    services:["Freight rail (limited share)","Palermo–Catania line upgrade (€3.4B, incl. €1.4B PNRR)","Agri-bulk to Eastern Sicily"] },
   { id:"road", name:"Road", icon:"i-truck", color:"#B0592E",
     present:true, company:"Local hauliers · DB Schenker · DHL Freight · SDA Express",
     services:["Drayage / haulage","Last-mile distribution","Warehousing & distribution","Customs brokerage","Container repair"] }
 ];
 
-/* Non-port nodes (rail / road) — Palermo's rail share is <5% and it
+/* Non-port nodes (rail / road) — Palermo's rail share is not published and it
    has no dedicated inland dry port yet, so this section is lighter
    than other communities; figures left out where the community brief flags
    them Pending rather than invented.                              */
 const NODES = {
   rail: [
     { id:"rail-centrale", name:"Palermo Centrale Freight Yard", subtitle:"RFI · FS Italiane · Trenitalia Cargo", icon:"i-tracks", color:"#8C6A2A",
-      lat:38.1109, lng:13.3610, detail:{ specs:[{k:"Connects to",v:"Palermo–Catania line"},{k:"Upgrade",v:"€5B PNRR (TEN-T ScanMed)"},{k:"Cargo",v:"Cereals · agri-bulk"},{k:"Rail share",v:"<5% of hinterland"}], operators:["RFI","FS Italiane","Trenitalia Cargo"], equipment:[], carbon:{co2:"Pending",fuel:"n/a",ops:"PNRR upgrade underway",ets:"n/a"} } }
+      lat:38.1109, lng:13.3610, detail:{ specs:[{k:"Connects to",v:"Palermo–Catania line"},{k:"Upgrade",v:"€3.4B Palermo–Catania (incl. €1.4B PNRR) · TEN-T ScanMed"},{k:"Cargo",v:"Cereals · agri-bulk"},{k:"Rail share",v:"Pending"}], operators:["RFI","FS Italiane","Trenitalia Cargo"], equipment:[], carbon:{co2:"Pending",fuel:"n/a",ops:"PNRR upgrade underway",ets:"n/a"} } }
   ],
   road: [
     { id:"road-zir", name:"ZIR Industrial Zone", subtitle:"Hinterland distribution · no dedicated dry port yet", icon:"i-warehouse", color:"#B0592E",
@@ -144,9 +145,9 @@ const NODES = {
 /* ── NAUTICAL & PORT SERVICES ──────────────────────────── */
 const NAUTIC_SERVICES = [
   { name:"Pilotage",       icon:"i-compass",   color:"#C9973B", sub:"Corpo Piloti di Palermo" },
-  { name:"Towage / Tugs",  icon:"i-tug",       color:"#B0592E", sub:"Rimorchiatori Palermo" },
+  { name:"Towage / Tugs",  icon:"i-tug",       color:"#B0592E", sub:"Somat (Cafimar group)" },
   { name:"Mooring",        icon:"i-rope",      color:"#A97A2C", sub:"Ormeggiatori di Palermo" },
-  { name:"Bunkering",      icon:"i-fuel",      color:"#B0592E", sub:"Fuel oil plant · 9,000 m³" },
+  { name:"Bunkering",      icon:"i-fuel",      color:"#B0592E", sub:"Fuel oil plant" },
   { name:"Cargo Handling", icon:"i-crane",     color:"#1E6BB8", sub:"Portitalia stevedoring" },
   { name:"Ship Agency",    icon:"i-clipboard", color:"#0F3B7A", sub:"Agenzie marittime" },
   { name:"Waste / MARPOL", icon:"i-recycle",   color:"#2E8B57", sub:"Port waste service" },
@@ -158,56 +159,68 @@ const NAUTIC_SERVICES = [
 ];
 
 const TERMINALS = [
-  { id:"roro-ferry", mode:"maritime", name:"Ro-Ro & Ferry Terminal", subtitle:"Grimaldi · GNV · Tirrenia · Liberty Lines", color:"#C9973B", icon:"i-ferry",
+  { id:"roro-ferry", mode:"maritime", name:"Ro-Ro & Ferry Terminal", subtitle:"Grimaldi · GNV · Tirrenia · Siremar · Liberty Lines", color:"#C9973B", icon:"i-ferry",
     lat:38.1218, lng:13.3605,
     equipment:[{icon:"i-ferry",label:"Ro-Pax Ramps",count:8},{icon:"i-truck",label:"Port Tractors",count:30},{icon:"i-container",label:"Ro-Ro Trailer Lanes",count:500}],
-    specs:[{k:"Quays",v:"Molo Piave · Molo V. Veneto"},{k:"Depth",v:"9–11 m"},{k:"Ferry pax (2023)",v:"~4.8M"},{k:"Revenue share",v:"~65% of port total"}],
-    operators:["Grimaldi Lines","GNV (MSC Group)","Tirrenia","Liberty Lines"],
+    specs:[{k:"Quays",v:"Molo Piave · Santa Lucia"},{k:"Ro-Ro cargo (2025)",v:"7.35M t · 294,953 trucks/trailers"},{k:"Ferry pax (2025)",v:"1.51M + 0.14M local (Ustica)"},{k:"Passenger cars (2025)",v:"524,192"}],
+    operators:["Grimaldi Lines","GNV (MSC Group)","Tirrenia","Siremar (Caronte & Tourist)","Liberty Lines"],
     carbon:{co2:"Pending (AdSP MSO)",fuel:"LNG-capable vessels (Grimaldi)",ops:"Cold-ironing planned",ets:"EU ETS 2024–26 phase-in"},
     status:{vessels:3,gate:"Open",trains:0} },
   { id:"cruise", mode:"maritime", name:"Cruise Terminal", subtitle:"West Sicily Gate · AdSP MSO", color:"#B0592E", icon:"i-cruise",
     lat:38.1230, lng:13.3620,
     equipment:[{icon:"i-ferry",label:"Gangways",count:6},{icon:"i-truck",label:"Passenger Buses",count:15},{icon:"i-box",label:"Baggage Conveyors",count:8}],
-    specs:[{k:"Quays",v:"Molo Sammuzzo · Trapezoidale"},{k:"Investment",v:"€40M new terminal (2022)"},{k:"Pax (2023)",v:"546,000 (+23%)"},{k:"2024 target",v:"1M+ (Italian Cruise Watch)"}],
+    specs:[{k:"Terminals",v:"Molo Vittorio Veneto (€40M, 2022) · Sammuzzo (2026)"},{k:"Pax (2025)",v:"996,484 · 284 calls"},{k:"Home-port pax (2025)",v:"161,018"},{k:"Pax (2024)",v:"968,936"}],
     operators:["MSC Cruises","Costa Cruises","Royal Caribbean","Norwegian","Carnival"],
     carbon:{co2:"Pending (AdSP MSO)",fuel:"n/a",ops:"Cold-ironing · €39.22M ERDF",ets:"EU ETS 2024–26 phase-in"},
     status:{vessels:1,gate:"Open",trains:0} },
   { id:"container", mode:"maritime", name:"Container Terminal", subtitle:"Portitalia S.p.A.", color:"#1E6BB8", icon:"i-container",
     lat:38.1200, lng:13.3580,
     equipment:[{icon:"i-crane",label:"Ship-to-Shore Cranes",count:2},{icon:"i-crane",label:"Reach Stackers",count:4},{icon:"i-truck",label:"Yard Tractors",count:15},{icon:"i-crane",label:"Luffing Crane",count:1}],
-    specs:[{k:"Quay length",v:"~200 m"},{k:"Depth",v:"~9 m"},{k:"Area",v:"150,000 m²"},{k:"Throughput",v:"~80K TEU (120K capacity)"}],
+    specs:[{k:"Throughput (2025)",v:"6,741 TEU (−58.9%)"},{k:"Throughput (2024)",v:"16,394 TEU"},{k:"Trend",v:"Containers moving to Termini Imerese (new terminal, June 2025)"},{k:"Quay, depth, area",v:"Pending"}],
     operators:["Portitalia","Ignazio Messina","MSC (feeder via Gioia Tauro)"],
     carbon:{co2:"Pending (AdSP MSO)",fuel:"n/a",ops:"n/a",ets:"n/a"},
     status:{vessels:1,gate:"Open",trains:0} },
   { id:"multipurpose", mode:"maritime", name:"Multipurpose / Breakbulk Terminal", subtitle:"Banchina Crispi", color:"#A97A2C", icon:"i-anchor",
     lat:38.1195, lng:13.3572,
     equipment:[{icon:"i-crane",label:"Mobile Harbour Cranes",count:3},{icon:"i-gear",label:"Forklifts",count:20}],
-    specs:[{k:"Depth",v:"10–12 m"},{k:"Silos Granari",v:"27,000 T (22 cells)"},{k:"Open storage",v:"13,000 m² + tank 10,000 T"},{k:"Cargo",v:"Oils, cereals, wine, vehicles"}],
+    specs:[{k:"Depth",v:"10–12 m"},{k:"Silos Granari",v:"Molo Piave silos being demolished for Ro-Ro use"},{k:"Open storage",v:"13,000 m² + tank 10,000 T"},{k:"Cargo",v:"Oils, cereals, wine, vehicles"}],
     operators:["Silos Granari della Sicilia","Magazzini Generali","Portitalia"],
     carbon:{co2:"Pending (AdSP MSO)",fuel:"n/a",ops:"n/a",ets:"n/a"},
     status:{vessels:1,gate:"Open",trains:0} },
   { id:"liquidbulk", mode:"maritime", name:"Liquid Bulk Terminal", subtitle:"Bunkering & fuel operators", color:"#B0592E", icon:"i-oil",
     lat:38.1190, lng:13.3568,
     equipment:[{icon:"i-fuel",label:"Loading Arms",count:4},{icon:"i-oil",label:"Storage Tanks",count:12}],
-    specs:[{k:"Depth",v:"~10 m"},{k:"Bunkering plant",v:"9,000 m³ underground tanks"},{k:"Products",v:"Fuel oil, hydrocarbons, chemicals"}],
-    operators:["ENI / Agip","Sonatrach","Bunkering operators"],
+    specs:[{k:"Volume (2025)",v:"407,104 t refined products (−37%)"},{k:"Products",v:"Refined petroleum products"},{k:"Bunkering plant",v:"Pending"}],
+    operators:["Bunkering operators (pending)"],
     carbon:{co2:"Pending (AdSP MSO)",fuel:"VLSFO",ops:"n/a",ets:"n/a"},
     status:{vessels:0,gate:"Restricted",trains:0} },
   { id:"shipyard", mode:"maritime", name:"Fincantieri Shipyard", subtitle:"Cantiere Navale di Palermo", color:"#0F3B7A", icon:"i-gear",
     lat:38.1340, lng:13.3560,
-    equipment:[{icon:"i-crane",label:"Graving Docks (up to 300m)",count:2}],
-    specs:[{k:"Owner",v:"Fincantieri S.p.A."},{k:"Specialisation",v:"Cruise ships · Ro-Pax · ferries"},{k:"Current projects",v:"MS Star Princess (LNG) · Explora IV"},{k:"Regional role",v:"Major employer, Palermo metro area"}],
+    equipment:[],
+    specs:[{k:"Owner",v:"Fincantieri S.p.A."},{k:"Specialisation",v:"Refits, lengthenings and repair of cruise ships and ferries"},{k:"Recent work",v:"Majestic Princess refit · Star Princess drydock (2025)"},{k:"Plans",v:"New 150,000 t building dock (expected 2029)"}],
     operators:["Fincantieri"],
-    carbon:{co2:"Pending",fuel:"LNG newbuilds (Star Princess)",ops:"n/a",ets:"n/a"},
+    carbon:{co2:"Pending",fuel:"n/a",ops:"n/a",ets:"n/a"},
     status:{vessels:0,gate:"Restricted",trains:0} },
   { id:"airport", mode:"air", name:"Air Cargo Terminal", subtitle:"Falcone-Borsellino Airport (PMO)", color:"#1E6BB8", icon:"i-plane",
     lat:38.1819, lng:13.0913,
     equipment:[],
-    specs:[{k:"Passengers (2024)",v:"8.9M (record)"},{k:"Runways",v:"2 (07/25 · 02/20)"},{k:"Automation",v:"Automated check-in + baggage (2024)"}],
+    specs:[{k:"Passengers (2025)",v:"9.2M (record)"},{k:"Runways",v:"2 (07/25 · 02/20)"},{k:"Automation",v:"Automated check-in + baggage (2024)"}],
     operators:["GESAP S.p.A.","GH Palermo","Swissport","DHL"],
     carbon:{co2:"Pending",fuel:"n/a",ops:"Solar programme 2024–27 (Gesap)",ets:"n/a"},
     status:{vessels:0,gate:"Open",trains:0} }
 ];
+
+const SOURCES = {
+  intro: "Traffic figures checked in December 2026 against the sources below. Equipment counts, carbon values and the operational snapshot are learning data, not measured values. Anything marked Pending has no confirmed source yet.",
+  list: [
+    { href:"https://www.adsppalermo.it/sites/default/files/allegati/mod_expo_porto_di_palermo_anno_2025.pdf", label:"AdSP Mare di Sicilia Occidentale · Port of Palermo traffic 2025 vs 2024", note:"tonnes, TEU, passengers, Ro-Ro" },
+    { href:"https://www.shippingitaly.it/2025/06/11/entra-in-funzione-il-nuovo-terminal-container-di-termini-imerese/", label:"Shipping Italy · New Termini Imerese container terminal (June 2025)" },
+    { href:"https://en.ilsole24ore.com/art/crociere-palermo-consolidates-its-role-inaugurated-sammuzzo-terminal-AIUvELrC", label:"Il Sole 24 Ore · Sammuzzo cruise terminal (2026)" },
+    { href:"https://shippingitaly.it/2023/02/10/somat-si-aggiudica-per-94-mln-il-rimorchio-in-7-porti-siciliani", label:"Shipping Italy · Somat towage concession (2023)" },
+    { href:"https://livesicilia.it/costruiti-50-anni-fa-per-il-grano-addio-ai-silos-del-molo-piave/", label:"LiveSicilia · Molo Piave silos demolition" },
+    { href:"https://www.italpress.com/?p=622953", label:"Italpress · Palermo airport 2025 passengers" }
+  ]
+};
 </script>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
