@@ -22,7 +22,8 @@
 <script>
 /* GENOA: IN DEVELOPMENT.
    Public facts taken from the Western Ligurian Sea Port Authority website (portsofgenoa.com),
-   read on 15 December 2026. Nothing here has been validated by the Genoa community yet.
+   read on 15 December 2026. Reviewed with the Genoa community representative in December 2026:
+   2025 TEU figures (Assoporti), rail services, OPS timeline, strategic priority and PSA Genova Pra' data.
    Fields without a public, port-only figure stay "Pending": unknown is not zero. */
 const CONFIG = {
   hero: {
@@ -34,7 +35,7 @@ const CONFIG = {
   community: {
     name: "Genoa Port Community",
     desc: "Ligurian Sea · Sampierdarena, Old Port, Multedo and Pra'",
-    note: "Scope: Genoa and Pra' only. The wider Western Ligurian Sea system, which also includes Savona and Vado Ligure, handled 2,999,486 TEU, 62.9M tonnes and 5.04M passengers in 2025, with a 13.2% rail modal share; those totals are kept separate. Genoa passengers 2025: 1,630,593 cruise (334 calls) and 2,253,330 ferry (Stazioni Marittime).",
+    note: "Scope: Genoa and Pra' only. The wider Western Ligurian Sea system, which also includes Savona and Vado Ligure, handled 2,999,486 TEU (2,820,501 in 2024), 62.9M tonnes and 5.04M passengers in 2025, with a 13.2% rail modal share; those totals are kept separate. The Port of Genoa alone handled 2,409,136 TEU in 2025 (2,447,815 in 2024). Genoa passengers 2025: 1,630,593 cruise (334 calls) and 2,253,330 ferry (Stazioni Marittime). Strategic priorities: one of the main priorities for the Ports of Genoa is the completion of the major infrastructure projects currently underway.",
     stats: [
       { icon:"i-container", val:"14",      lbl:"Terminals mapped" },
       { icon:"i-teu",       val:"2.4M",    lbl:"TEU / year (2025)" },
@@ -85,7 +86,7 @@ const DIMENSIONS = [
   { tag:"D1", name:"Identity",         desc:"Name, location, legal form, stakeholders, certifications and concession data." },
   { tag:"D2", name:"Equipment",        desc:"Berths, cranes, warehouses, vehicles, IT, shore power and value-added services." },
   { tag:"D3", name:"Relationships",    desc:"Inbound and outbound flows, public-sector links, IT integrations, clients and PCS connections." },
-  { tag:"D4", name:"Carbon Footprint", desc:"CO₂, reduction trajectory, alternative fuels, cold ironing and EU ETS exposure. Not yet collected for Genoa." }
+  { tag:"D4", name:"Carbon Footprint", desc:"CO₂, reduction trajectory, alternative fuels, cold ironing and EU ETS exposure. Onshore Power Supply (OPS): infrastructure works are currently underway, and the system is expected to become operational in 2027. Other carbon data not yet collected for Genoa." }
 ];
 
 const MODES = [
@@ -111,6 +112,8 @@ const NODES = {
         {k:"Planned",v:"7 electrified tracks of 750 m"},
         {k:"Corridor",v:"North Sea–Rhine–Mediterranean (TEN-T)"},
         {k:"Port shunting",v:"Fuorimuro Servizi di Manovra"},
+        {k:"Southern Express",v:"3 services per week"},
+        {k:"Terzo Valico",v:"Pending update and confirmation"},
         {k:"Port system rail goal",v:"30% modal shift by 2030"}
       ], operators:["RFI","Fuorimuro Servizi di Manovra"], equipment:[], carbon:null } }
   ],
@@ -149,7 +152,8 @@ const NAUTIC_SERVICES = [
 const TERMINALS = [
   { id:"psa-pra", mode:"maritime", name:"PSA Genova Pra'", subtitle:"Full container · Pra' basin", icon:"i-container",
     lat:44.4219649, lng:8.7854537, source:OP + "freight/psa-genova-pra-terminal.html",
-    specs:[{k:"Quay",v:"1,675 m"},{k:"Depth",v:"15 m"},{k:"Area",v:"1,160,000 m²"},{k:"Berths",v:"4 full-container vessels"},{k:"Rail",v:"8 tracks of 1,200 m"}],
+    remark:"Quay, depth, area and capacity confirmed by the Genoa community representative (December 2026).",
+    specs:[{k:"Quay",v:"1,675 m"},{k:"Depth",v:"15 m"},{k:"Terminal area",v:"116 ha"},{k:"Annual capacity",v:"2 million TEU"},{k:"Berths",v:"4 full-container vessels"},{k:"Rail",v:"8 tracks of 1,200 m"}],
     equipment:[{label:"Quay cranes",count:12},{label:"RTG cranes",count:31},{label:"Rail cranes (A-RMG)",count:4},{label:"Reach stackers",count:30},{label:"Prime movers",count:76},{label:"Reefer plugs",count:978}],
     operators:["PSA"], carbon:null, status:null },
   { id:"psa-sech", mode:"maritime", name:"PSA SECH", subtitle:"Full container · Calata Sanità", icon:"i-container",
@@ -226,8 +230,9 @@ const SCENARIOS = [
 ];
 
 const SOURCES = {
-  intro: "Genoa is in development. The facts on this page come from public sources read on 15 December 2026 and still have to be validated by the Genoa community. “Pending” means no port-only figure has been confirmed: unknown is not zero.",
+  intro: "Genoa is in development. The facts on this page come from public sources read on 15 December 2026 and still have to be validated by the Genoa community, except the items reviewed with its representative in December 2026: 2025 container traffic, rail services, the OPS timeline and the PSA Genova Pra' figures. “Pending” means no port-only figure has been confirmed: unknown is not zero.",
   list: [
+    { label:"Assoporti: Port graphics 2026", href:"https://www.assoporti.it/media/17064/port-graphics-2026_protetto.pdf#page=18", note:"2025 and 2024 TEU, Ports of Genoa system and Port of Genoa" },
     { label:"Ports of Genoa: 2025 traffic results", href:"https://www.portsofgenoa.com/it/magazine/news/tre-milioni-teu-2025-segna-nuovo-record-container-ports-of-genoa.html", note:"4 February 2026, in Italian" },
     { label:"Shipping Italy: Genoa cruise and ferry passengers 2025", href:"https://www.shippingitaly.it/2026/01/14/genova-nel-2025-recupera-crocieristi-mentre-calano-i-traghetti/", note:"14 January 2026, Stazioni Marittime data" },
     { label:"Ports of Genoa: freight operators", href:OP + "freight.html", note:"quays, depths, areas and equipment" },
